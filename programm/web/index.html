@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weltempfänger</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23111' stroke='%2320d0a0' stroke-width='4'/%3E%3Cpath d='M8 32h48M32 4c-10 10-10 46 0 56M32 4c10 10 10 46 0 56' stroke='%2320d0a0' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Share+Tech+Mono&family=VT323&family=Black+Ops+One&family=IBM+Plex+Mono:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700&family=Playfair+Display:wght@700&family=Orbitron:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css?v=1.6.0">
+<link rel="stylesheet" href="designs_zukunft.css?v=1.6.0">
+<link rel="stylesheet" href="designs_epochen.css?v=1.6.0">
+<link rel="stylesheet" href="kontrast.css?v=1.6.0">
+</head>
+<body data-design="profi">
+
+<!-- ============================ Kopfleiste ============================ -->
+<header id="kopf" class="leiste">
+  <div class="logo" data-hilfe="Weltempfänger|Name des Programms. Es empfängt Lang-, Mittel- und Kurzwelle über öffentliche Internet-Empfänger (KiwiSDR)."><span class="logo-zeichen">◉</span> WELTEMPFÄNGER <small>Internet</small></div>
+
+  <div id="empf-info" data-hilfe="Verbundener Empfänger|Zeigt, über welchen Internet-Empfänger du gerade hörst, wo er steht und wie viele Plätze belegt sind.\nKlicken: öffnet die Empfängerauswahl.">
+    <span id="led" class="led aus"></span>
+    <span id="empf-name">Nicht verbunden</span>
+    <span id="empf-belegung"></span>
+  </div>
+
+  <div class="uhren">
+    <div class="uhr" data-hilfe="Weltzeit (UTC)|Alle Sendepläne werden in UTC angegeben. Deutsche Winterzeit = UTC + 1 Stunde, Sommerzeit = UTC + 2 Stunden."><span>UTC</span><b id="uhr-utc">--:--:--</b></div>
+    <div class="uhr" data-hilfe="Ortszeit|Uhrzeit deines Computers (deutsche Zeit)."><span>Ortszeit</span><b id="uhr-lokal">--:--:--</b></div>
+  </div>
+
+  <div class="kopf-knoepfe">
+    <button id="btn-empfaenger" class="taste" data-hilfe="Empfänger wählen|Klicken: öffnet die Weltkarte und Liste aller öffentlichen KiwiSDR-Empfänger. Dort wählst du aus, über welchen Empfänger du hören möchtest.">📡 Empfänger</button>
+    <button id="btn-verbinden" class="taste" data-hilfe="Verbinden / Trennen|Klicken: verbindet mit dem zuletzt gewählten Empfänger bzw. trennt die Verbindung.\nGetrennt wird auch automatisch, wenn der Empfänger ein Zeitlimit hat.">⏻ Verbinden</button>
+    <select id="design-wahl" data-hilfe="Design|Wählt eine von 27 Gestaltungen des Bedienfelds. Die Bedienung bleibt gleich, nur das Aussehen ändert sich. Die Wahl wird gespeichert."></select>
+    <button type="button" id="sprach-wahl" class="taste sprach-wahl" data-roh data-sprache-wahl="en" aria-label="English / Deutsch" data-hilfe="Sprache / Language|Klicken: schaltet die Oberfläche zwischen Deutsch und Englisch um. Die Wahl wird gespeichert.
+Click: switches the interface between German and English. The choice is saved.">🌐 EN</button>
+    <label class="schalter" data-hilfe="Hover-Hilfen ein/aus|Schaltet diese Infokästen ein oder aus. Die Einstellung wird gespeichert.\nTastatur: H"><input type="checkbox" id="hilfe-an" checked><span>Hilfen</span></label>
+    <button id="btn-anleitung" class="taste" data-hilfe="Bedienungsanleitung|Klicken oder Taste F1: öffnet die ausführliche Bedienungsanleitung mit Beispielen und Fehlerhilfe.">❓ Anleitung</button>
+  </div>
+</header>
+
+<main id="geraet">
+  <!-- ============================ Frontplatte ============================ -->
+  <section id="front" class="platte">
+    <div id="anzeige-block">
+      <div id="anzeige" class="anzeige" data-hilfe="Frequenzanzeige|Zeigt die eingestellte Frequenz in Kilohertz (kHz).\nMausrad über einer Ziffer: genau diese Stelle hoch- oder herunterdrehen.\nKlick auf die obere/untere Hälfte einer Ziffer: Stelle +1 / −1.">
+        <div class="anz-zeile1">
+          <span id="anz-band" class="anz-klein">—</span>
+          <span id="anz-modus" class="anz-klein">AM</span>
+          <span id="anz-filter" class="anz-klein">9,8 kHz</span>
+          <span id="anz-schritt" class="anz-klein">Schritt 5 kHz</span>
+        </div>
+        <div id="frequenz" class="frequenz"></div>
+        <div class="anz-zeile3">
+          <span id="anz-sender" class="anz-sender" data-roh>—</span>
+        </div>
+      </div>
+      <div id="smeter-block" data-hilfe="S-Meter (Signalstärke)|Zeigt, wie stark das empfangene Signal ist: S1 (sehr schwach) bis S9 (stark), darüber „+dB“. Eine S-Stufe entspricht 6 dB.\nDer Zahlenwert in dBm ist die Leistung am Empfängereingang.\nGelber Punkt an der Skala: Schwelle der Rauschsperre. Er erscheint nur, wenn der Regler „Rauschsperre“ nicht auf „aus“ steht. Liegt der Zeiger links vom Punkt (Signal schwächer), bleibt der Ton stumm; dann steht hinter dem Messwert „gesperrt“.">
+        <canvas id="smeter" width="300" height="130"></canvas>
+        <div id="smeter-text" class="smeter-text">S0  −127 dBm</div>
+        <div id="smeter-sperre" class="smeter-sperre" data-hilfe="Rauschsperre|Erscheint nur, wenn der Regler „Rauschsperre“ nicht auf „aus“ steht.\nZeigt die Schwelle (gelber Punkt auf der Skala). Ist das Signal schwächer, bleibt der Ton stumm: „gesperrt – Signal unter Schwelle“.\nAusschalten: Regler „Rauschsperre“ ganz nach links."></div>
+      </div>
+    </div>
+
+    <div id="knopf-block">
+      <div class="knopf-saeule">
+      <div id="drehknopf" class="drehknopf" tabindex="0" data-hilfe="Abstimmknopf|Stellt die Frequenz ein, wie am echten Radio.\nZiehen (Maus gedrückt halten und im Kreis bewegen): Frequenz ändern, im Uhrzeigersinn höher.\nMausrad: in Schritten der gewählten Schrittweite.\nPfeiltasten ← →: ebenso.">
+        <div class="knopf-griff"><div class="knopf-marke"></div></div>
+      </div>
+      <div id="daumenrad" class="daumenrad" tabindex="0" role="slider" aria-label="Abstimmrad" data-hilfe="Abstimmrad (waagerecht)|Ein liegendes Rändelrad zum Abstimmen, das sich zusammen mit dem runden Knopf darüber dreht – beide zeigen immer dieselbe Bewegung.\nZiehen nach rechts/links: Frequenz höher/tiefer (ein Schritt je Rille).\nMausrad: ein Schritt pro Raste.\nKlick auf die linke/rechte Hälfte: ein Schritt tiefer/höher.\nPfeiltasten ← →: ein Schritt, Bild ↑/↓: zehn Schritte.\nDie Schrittweite stellst du darunter bei „Schritt“ ein; sie gilt für Knopf und Rad.">
+        <div class="daumenrad-rillen"></div><div class="daumenrad-marke"></div><div class="daumenrad-glanz"></div>
+      </div>
+      </div>
+      <div class="schritt-wahl" data-hilfe="Schrittweite|Legt fest, um wie viel sich die Frequenz pro Raste von Knopf, Mausrad oder Pfeiltaste ändert.\nRundfunk: 5 kHz (Kurzwelle) bzw. 9 kHz (Mittelwelle). Amateurfunk und Morsen: 100 Hz oder 10 Hz.">
+        <label>Schritt</label>
+        <select id="schritt">
+          <option value="0.01">10 Hz</option>
+          <option value="0.1">100 Hz</option>
+          <option value="1">1 kHz</option>
+          <option value="5" selected>5 kHz</option>
+          <option value="9">9 kHz</option>
+          <option value="10">10 kHz</option>
+          <option value="100">100 kHz</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="tastenfeld" class="tastenfeld" data-hilfe="Tastenfeld (Direkteingabe)|Frequenz direkt eintippen und mit „kHz“ oder „MHz“ bestätigen. Beispiel: 6 0 7 5 kHz oder 9 , 6 MHz.\nC löscht die Eingabe. Auch über die Computertastatur möglich: Zahlen tippen, Enter = kHz.">
+      <div id="eingabe" class="eingabe">&nbsp;</div>
+      <button class="taste t-ziffer">7</button><button class="taste t-ziffer">8</button><button class="taste t-ziffer">9</button>
+      <button class="taste t-ziffer">4</button><button class="taste t-ziffer">5</button><button class="taste t-ziffer">6</button>
+      <button class="taste t-ziffer">1</button><button class="taste t-ziffer">2</button><button class="taste t-ziffer">3</button>
+      <button class="taste t-ziffer t-komma" data-roh>,</button><button class="taste t-ziffer">0</button><button class="taste t-c">C</button>
+      <button class="taste t-einheit" data-einheit="khz">kHz</button><button class="taste t-einheit" data-einheit="mhz">MHz</button>
+    </div>
+  </section>
+
+  <!-- ============================ Bedienreihe ============================ -->
+  <section id="bedien" class="platte">
+    <div class="gruppe" id="modi" data-hilfe="Betriebsart (Demodulation)|Bestimmt, wie das Funksignal in Ton umgewandelt wird.\nAM: Rundfunk auf Lang-, Mittel-, Kurzwelle. SAM: AM mit weniger Schwund-Verzerrung.\nLSB/USB: Sprechfunk (Amateurfunk unter 10 MHz meist LSB, darüber USB; Flug- und Seefunk USB).\nCW: Morsezeichen. FM: Schmalband-FM (z. B. CB-Funk, 10-m-Band).">
+      <div class="gruppe-titel">Betriebsart</div>
+      <div class="knopfreihe">
+        <button class="taste modus" data-modus="am">AM</button>
+        <button class="taste modus" data-modus="sam">SAM</button>
+        <button class="taste modus" data-modus="lsb">LSB</button>
+        <button class="taste modus" data-modus="usb">USB</button>
+        <button class="taste modus" data-modus="cw">CW</button>
+        <button class="taste modus" data-modus="nbfm">FM</button>
+      </div>
+    </div>
+
+    <div class="gruppe regler" id="g-bw" data-hilfe="Bandbreite (Filter)|Schieben: wie breit der durchgelassene Frequenzbereich ist.\nBreiter = voller, natürlicher Klang, aber mehr Störungen vom Nachbarsender.\nSchmaler = weniger Störungen, dumpferer Klang. Für Morsen sehr schmal (z. B. 400 Hz).">
+      <div class="gruppe-titel">Bandbreite <b id="bw-wert">9,8 kHz</b></div>
+      <input type="range" id="bandbreite" min="0" max="100" value="60">
+    </div>
+
+    <div class="gruppe regler" id="g-vol" data-hilfe="Lautstärke|Schieben: Lautstärke im Browser. Taste M: stumm schalten / wieder einschalten.">
+      <div class="gruppe-titel">Lautstärke <b id="vol-wert">70 %</b></div>
+      <div class="zeile"><input type="range" id="lautstaerke" min="0" max="100" value="70"><button id="btn-stumm" class="taste klein" data-hilfe="Stumm|Klicken (oder Taste M): Ton aus bzw. wieder an.">🔈</button></div>
+    </div>
+
+    <div class="gruppe regler" id="g-sq" data-hilfe="Rauschsperre (Squelch)|Schieben: Unterhalb dieser Signalstärke wird der Ton stumm geschaltet. So hörst du kein Rauschen zwischen Funksprüchen.\nGanz links = aus (immer Ton). Typisch für Sprechfunk: knapp über dem Rauschpegel einstellen.">
+      <div class="gruppe-titel">Rauschsperre <b id="sq-wert">aus</b></div>
+      <input type="range" id="rauschsperre" min="0" max="60" value="0">
+    </div>
+
+    <div class="gruppe" id="g-agc" data-hilfe="Regelung (AGC)|Die automatische Verstärkungsregelung gleicht laute und leise Sender aus.\nAGC an (empfohlen): gleichmäßige Lautstärke.\nAGC aus: Verstärkung von Hand mit dem Regler „HF-Verstärkung“ einstellen, z. B. bei sehr starken Störungen.">
+      <div class="gruppe-titel">Regelung</div>
+      <div class="zeile">
+        <label class="schalter"><input type="checkbox" id="agc" checked><span>AGC</span></label>
+        <input type="range" id="hf-gain" min="0" max="120" value="50" disabled data-hilfe="HF-Verstärkung|Nur bei ausgeschalteter AGC aktiv. Schieben: Verstärkung von Hand (0–120 dB).">
+      </div>
+    </div>
+
+    <div class="gruppe" id="g-rec" data-hilfe="Aufnahme|Klicken: Aufnahme starten. Nochmals klicken: Aufnahme beenden, die WAV-Datei wird im Download-Ordner gespeichert.\nNur erlaubte Inhalte aufnehmen (Rundfunk, Amateurfunk, Wetter, Zeitzeichen). Nachrichten, die nicht für die Allgemeinheit bestimmt sind, dürfen nicht aufgezeichnet werden (§ 5 TDDDG).">
+      <div class="gruppe-titel">Aufnahme</div>
+      <div class="zeile"><button id="btn-aufnahme" class="taste aufnahme"><span class="rec-punkt">●</span> REC</button><span id="aufnahme-zeit" class="mono">00:00</span></div>
+    </div>
+  </section>
+
+  <!-- ============================ Bandtasten ============================ -->
+  <section id="baender" class="platte">
+    <div class="gruppe" id="g-rundfunk" data-hilfe="Rundfunkbänder|Klicken: springt in die Mitte des Bandes und stellt AM und eine passende Schrittweite ein.\nLW = Langwelle, MW = Mittelwelle, die Zahlen sind die Kurzwellen-Meterbänder (z. B. 49 m ≈ 6 MHz).">
+      <div class="gruppe-titel">Rundfunk</div>
+      <div class="knopfreihe" id="baender-rundfunk"></div>
+    </div>
+    <div class="gruppe" id="g-amateur" data-hilfe="Amateurfunkbänder|Klicken: springt in das Band, stellt LSB (unter 10 MHz) bzw. USB (darüber) und 100 Hz Schrittweite ein. Hier funken lizenzierte Funkamateure aus aller Welt.">
+      <div class="gruppe-titel">Amateurfunk</div>
+      <div class="knopfreihe" id="baender-amateur"></div>
+    </div>
+    <div class="gruppe" id="g-dienste" data-hilfe="Sonderdienste|Klicken: stellt einen bekannten Dienst direkt ein, z. B. Zeitzeichen (DCF77, WWV, CHU, RWM), Seewetter, Wetterfax, NAVTEX oder CB-Notrufkanal 9.">
+      <div class="gruppe-titel">Dienste</div>
+      <div class="knopfreihe" id="baender-dienste"></div>
+    </div>
+  </section>
+
+  <!-- ============================ Spektrum / Wasserfall ============================ -->
+  <section id="wf-block" class="platte">
+    <div class="wf-leiste">
+      <div class="knopfreihe">
+        <button id="wf-zoom-aus" class="taste klein" data-hilfe="Herauszoomen|Klicken: zeigt einen doppelt so breiten Frequenzbereich. Tastatur: −">－</button>
+        <button id="wf-zoom-ein" class="taste klein" data-hilfe="Hineinzoomen|Klicken: zeigt einen halb so breiten Bereich um die eingestellte Frequenz, mit mehr Details. Tastatur: +">＋</button>
+        <button id="wf-ganz" class="taste klein" data-hilfe="Ganzer Bereich|Klicken: zeigt den ganzen Empfangsbereich 0–30 MHz.">0–30 MHz</button>
+        <button id="wf-band" class="taste klein" data-hilfe="Aktuelles Band|Klicken: zoomt passend auf das Band, in dem die eingestellte Frequenz liegt.">Band</button>
+        <span id="wf-bereich" class="mono" data-hilfe="Angezeigter Bereich|Von–bis-Frequenz und Breite des angezeigten Ausschnitts, dazu die Zoomstufe (0 = ganzer Bereich 0–30 MHz, höchste Stufe = nur wenige kHz breit).">—</span>
+      </div>
+      <div class="knopfreihe">
+        <label class="mini" data-hilfe="Untergrenze (Kontrast)|Schieben: ab welcher Signalstärke der Wasserfall farbig wird. Nach rechts = Rauschen wird dunkler, schwache Signale verschwinden.\nNach jedem Zoomwechsel stellt das Programm Boden und Spitze selbst passend ein; danach kannst du von Hand nachregeln.">Boden <input type="range" id="wf-min" min="-140" max="-60" value="-115"></label>
+        <label class="mini" data-hilfe="Obergrenze (Kontrast)|Schieben: bei welcher Signalstärke die hellste Farbe erreicht wird. Nach links = schwache Signale werden heller.">Spitze <input type="range" id="wf-max" min="-80" max="0" value="-40"></label>
+        <label class="mini" data-hilfe="Geschwindigkeit|Wie schnell der Wasserfall nach unten läuft (1 = langsam, 4 = schnell). Langsam schont die Internet-Leitung des Empfängers.">Tempo <select id="wf-tempo"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <label class="schalter" data-hilfe="Senderbeschriftung|Zeigt über dem Spektrum die Sender, die laut EiBi-Sendeplan gerade senden (erst ab einem Ausschnitt unter ca. 2 MHz Breite)."><input type="checkbox" id="wf-labels" checked><span>Sender</span></label>
+      </div>
+    </div>
+    <div id="wf-flaeche" data-hilfe="Spektrum und Wasserfall|Oben die aktuelle Signalstärke über die Frequenz, unten der zeitliche Verlauf: Jeder helle Streifen ist ein Sender.\nKlicken: auf diese Frequenz abstimmen.\nDoppelklick auf ein Signal: hineinzoomen und genau darauf abstimmen.\nMausrad: hinein- und herauszoomen, um die Mausposition herum.\nUmschalt + Mausrad: Frequenz in Schritten ändern. Strg + Mausrad: fein abstimmen (10 Hz).\nZiehen: Ausschnitt verschieben. Umschalt + Ziehen: Bereich aufziehen und dorthin zoomen.\nRoten Abstimmstrich mit der Maus ziehen: fein abstimmen (Raster je nach Zoom).\nDer helle Kasten zeigt den Bereich, den du gerade hörst.">
+      <canvas id="wf-skala"></canvas>
+      <canvas id="spektrum"></canvas>
+      <canvas id="wasserfall"></canvas>
+      <div id="wf-hinweis" class="wf-hinweis">Nicht verbunden. Oben auf „📡 Empfänger“ klicken und einen Empfänger wählen – oder „⏻ Verbinden“ für den zuletzt genutzten.</div>
+    </div>
+  </section>
+
+  <!-- ============================ Morse-Dekoder (vertikale Leiste) ============================ -->
+  <aside id="morse" class="platte" data-hilfe="Morse-Dekoder|Erkennt Morsezeichen automatisch und schreibt den übersetzten Text hier mit. Funktioniert bei CW, LSB und USB über den Ton, bei AM und SAM über die Signalstärke (z. B. Kennungen von Funkfeuern).\nJedes neue Wort erscheint ganz oben.">
+    <div class="seite-spalte" id="morse-spalte">
+    <div class="block-titel" id="auswertung-titel">Morse-Dekoder</div>
+    <div class="auswertung-zeile" data-hilfe="Auswertung|Wählt, welche Funkart hier automatisch ausgewertet und angezeigt wird:\nMorse (Standard), RTTY/Fernschreiben, NAVTEX, Wetterfax, SSTV-Bilder, PSK31, FT8, FT4, WSPR, Zeitzeichen DCF77, NCDXF-Baken, DRM.\nNach der Wahl erscheint darunter eine Senderliste: ein Klick stellt Frequenz, Betriebsart und Filter passend ein.">
+      <select id="auswertung-wahl"></select>
+    </div>
+    <div id="funk-steuer" class="funk-steuer versteckt">
+      <select id="funk-sender" data-hilfe="Sender (Schnellwahl)|Bekannte Sender dieser Funkart mit Frequenz und Sendezeiten.\nAuswählen: Frequenz, Betriebsart und Filter werden passend eingestellt.\n(RW) = Referenzwert, nicht ganz sicher – im Wasserfall nachsehen."></select>
+      <div id="funk-optionen" class="funk-optionen"></div>
+    </div>
+    <div class="morse-kopf" data-hilfe="Erkennungsstatus|Grün = Morsezeichen erkannt, Text wird mitgeschrieben.\nGelb = Signal vorhanden, Morse wird gesucht.\nGrau = kein auswertbares Signal oder Dekoder aus.">
+      <span id="morse-led" class="led aus"></span><span id="morse-status">aus</span>
+    </div>
+    <div class="morse-werte" data-hilfe="Messwerte|WpM = Wörter pro Minute (Morsetempo; 12 WpM ist gemächlich, 25 WpM flott, über 35 WpM sehr schnell).\nHz = Tonhöhe des erkannten Morsetons im Lautsprecher.\ndB = Abstand des Signals zum Rauschen (über 10 dB gut auswertbar).">
+      <div><b id="morse-wpm">–</b><small>WpM</small></div>
+      <div><b id="morse-ton">–</b><small>Hz</small></div>
+      <div><b id="morse-snr">–</b><small>dB</small></div>
+    </div>
+    <div id="funk-text" class="morse-text funk-text versteckt" data-hilfe="Ausgabe der Auswertung|Hier erscheint, was der Dekoder liest: jede Zeile bzw. Meldung einzeln, die NEUESTE GANZ OBEN (die entstehende mit Schreibmarke ▌). Darüber klein Uhrzeit (UTC) und Frequenz.\nBlättern mit dem Mausrad; „▲ neue Meldungen“ springt wieder nach oben."></div>
+    <div id="morse-text" class="morse-text" data-hilfe="Mitgeschriebener Text|Jedes erkannte Wort steht in einer eigenen Zeile, das NEUESTE GANZ OBEN (mit Schreibmarke, solange es noch entsteht). Darüber klein: Uhrzeit (UTC) und Frequenz. Eine Linie mit ▲ markiert den Beginn eines Abschnitts (neue Frequenz oder Sendepause über 4 s).\nWer nach unten blättert, bekommt oben den Hinweis „▲ neue Meldungen“.\nZeichen in spitzen Klammern sind Betriebszeichen, z. B. &lt;SK&gt; = Ende der Verbindung.\nEine Tonfolge, die kein gültiges Morsezeichen ergibt, erscheint als Punkt-Strich-Muster in eckigen Klammern, z. B. [·−−·−] (frühere Versionen zeigten dafür ▯). Die Klartext-Leiste nennt dazu, was vermutlich gemeint war.\nMausrad: blättern. Text markieren und Strg+C: kopieren."></div>
+    <div class="knopfreihe morse-knoepfe">
+      <label class="schalter fuss-auto" data-hilfe="Automatische Erkennung|Ein: Der Dekoder läuft ständig mit und zeigt Text, sobald er Morsezeichen erkennt.\nAus: keine Auswertung. Die Einstellung wird gespeichert."><input type="checkbox" id="morse-auto" checked><span>Auto</span></label>
+      <span class="knopf-paar"><button id="morse-kopieren" class="taste klein" data-hilfe="Kopieren|Klicken: kopiert den gesamten mitgeschriebenen Text in die Zwischenablage, in zeitlicher Reihenfolge (älteste Zeile zuerst), z. B. zum Einfügen in ein Logbuch."><span class="ik">⧉</span><span class="tx">Kopieren</span></button>
+      <button id="morse-loeschen" class="taste klein" data-hilfe="Löschen|Klicken: löscht den mitgeschriebenen Text."><span class="ik">🗑</span><span class="tx">Löschen</span></button></span>
+    </div>
+      </div>
+    <div class="seite-spalte" id="klartext-spalte" data-hilfe="Klartext (Deutsch)|Übersetzt den mitgeschriebenen Morsetext in verständliches Deutsch: Abkürzungen (CQ, DE, 73 …), Q-Gruppen (QTH, QRZ? …), Rapporte (599, 5NN) und Rufzeichen mit Herkunftsland.\nAlles läuft offline auf deinem Rechner, nichts wird ins Internet geschickt.\nGrau = Störung/unleserlich, kursiv mit ? = nicht im Wörterbuch (z. B. Name oder Ort).">
+      <div class="block-titel">Klartext (Deutsch)</div>
+      <div id="spot-info" class="spot-info" data-hilfe="DX-Cluster-Spots|Rufzeichen, die laut öffentlichem DX-Cluster (HamQTH) in den letzten Minuten auf dieser Frequenz (±1,5 kHz) gemeldet wurden. Hilft, unvollständig gelesene Rufzeichen zu erkennen.\nWird höchstens einmal pro Minute abgefragt; es werden keine Daten von dir übertragen.">DX-Cluster: –</div>
+      <div id="klartext-text" class="klartext-text"></div>
+      <div id="funk-klartext" class="klartext-text versteckt" data-hilfe="Erklärung|Zu jeder Zeile links steht hier auf gleicher Höhe die deutsche Erklärung: Abkürzungen, Rufzeichen mit Land, Nachrichtenarten, englische Wörter."></div>
+      <div id="funk-ansicht" class="funk-ansicht versteckt" data-hilfe="Bild / Karte|Bild-Funkarten (Wetterfax, SSTV): die empfangenen Bilder, das neueste oben. „⤢ Groß“ zeigt ein Bild in voller Größe, „💾 Speichern“ legt es als PNG-Datei ab.\nKarten-Funkarten (FT8, FT4, WSPR, NCDXF-Baken): Weltkarte mit allen gehörten Stationen; Farbe = Signalstärke. „⤢ Groß“ öffnet die Karte bildschirmfüllend."></div>
+      <div class="knopfreihe morse-knoepfe">
+        <label class="schalter fuss-klartext" data-hilfe="Klartext ein/aus|Ein: Übersetzung neben dem Morse-Dekoder anzeigen.\nAus: nur der Morse-Dekoder, die Leiste wird schmaler. Die Einstellung wird gespeichert."><input type="checkbox" id="klartext-an" checked><span>Klartext</span></label>
+        <label class="schalter fuss-stoer" data-hilfe="Störungen ausblenden|Ein: Wörter, die nur aus verstümmelten Zeichen bestehen (z. B. E E E oder Punkt-Strich-Muster wie [·−−·−]), werden in beiden Spalten ausgeblendet. Beim Kopieren sind sie weiterhin enthalten."><input type="checkbox" id="klartext-filter"><span>Störungen aus</span></label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================ Unten: Sender + Speicher ============================ -->
+  <section id="unten">
+    <div class="platte" id="jetzt-block">
+      <div class="block-titel" data-hilfe="Was läuft gerade?|Sender, die laut EiBi-Sendeplan JETZT auf oder nahe der eingestellten Frequenz senden.\nKlicken auf eine Zeile: genau diese Frequenz einstellen.\nHinweis: Sendepläne ändern sich. Was du hörst, kann abweichen.">Was läuft gerade? <small id="jetzt-quelle"></small></div>
+      <div class="tabs" data-hilfe="Ansicht|„Auf der Frequenz“: nur Sender ±5 kHz um die Einstellung.\n„Im Band“: alle Sender, die jetzt im aktuellen Band senden.">
+        <button class="tab aktiv" data-tab="frequenz">Auf der Frequenz</button>
+        <button class="tab" data-tab="band">Im Band</button>
+      </div>
+      <div id="jetzt-liste" class="liste"></div>
+    </div>
+    <div class="platte" id="speicher-block">
+      <div class="block-titel" data-hilfe="Speicherplätze|Wie die Stationstasten am Radio.\nKlicken: gespeicherte Frequenz und Betriebsart einstellen.\nUmschalt + Klicken (oder ✎): aktuelle Einstellung auf diesen Platz speichern und benennen.\n🗑: Platz leeren.">Speicherplätze</div>
+      <div id="speicher-liste" class="speicher"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="status" class="leiste" data-hilfe="Statuszeile|Meldungen des Programms: Verbindung, Fehler, Zeitlimits und Tipps.">
+  <span id="status-text">Bereit.</span>
+  <span id="status-rechts" class="mono"></span>
+</footer>
+
+<!-- ============================ Dialog: Empfängerwahl ============================ -->
+<div id="dlg-empfaenger" class="dialog versteckt" role="dialog" aria-label="Empfänger wählen">
+  <div class="dialog-kasten gross">
+    <div class="dialog-kopf">
+      <h2>Empfänger wählen</h2>
+      <div class="tabs">
+        <button class="tab aktiv" data-etab="kiwi" data-hilfe="KiwiSDR|Öffentliche Empfänger, die das Programm direkt steuern kann (Ton, Wasserfall, alle Knöpfe).">KiwiSDR (direkt)</button>
+        <button class="tab" data-etab="links" data-hilfe="Weitere Empfänger|WebSDR- und OpenWebRX-Empfänger. Sie öffnen sich in einem eigenen Browserfenster, weil sie keine Schnittstelle für Programme haben.">WebSDR / OpenWebRX</button>
+        <button class="tab" data-etab="standort" data-hilfe="Mein Standort|Dein Standort, ab dem die Entfernungen zu den Empfängern berechnet werden.">Mein Standort</button>
+      </div>
+      <button class="taste schliessen" data-hilfe="Schließen|Klicken oder Esc: Dialog schließen, ohne etwas zu ändern.">✕</button>
+    </div>
+    <div class="etab" data-etab="kiwi">
+      <div class="filter">
+        <input type="search" id="f-suche" placeholder="Suche: Name, Ort, Land, Rufzeichen …" data-hilfe="Suche|Tippen: filtert die Liste nach Name, Ort oder Rufzeichen, z. B. „Schweiz“ oder „DK0TE“.">
+        <label data-hilfe="Höchstentfernung|Schieben: zeigt nur Empfänger bis zu dieser Entfernung von deinem Standort.">bis <b id="f-dist-wert">alle</b> km <input type="range" id="f-dist" min="50" max="20000" step="50" value="20000"></label>
+        <label class="schalter" data-hilfe="Nur freie|Zeigt nur Empfänger, bei denen noch mindestens ein Platz frei ist."><input type="checkbox" id="f-frei" checked><span>nur mit freien Plätzen</span></label>
+        <label class="schalter" data-hilfe="Ohne Zeitlimit|Zeigt nur Empfänger ohne angekündigte Zeitbegrenzung. Achtung: Fast alle Empfänger trennen trotzdem nach längerer Inaktivität."><input type="checkbox" id="f-ohnelimit"><span>ohne Zeitlimit</span></label>
+        <label class="schalter" data-hilfe="Favoriten|Zeigt nur deine mit ★ markierten Lieblingsempfänger."><input type="checkbox" id="f-fav"><span>nur ★ Favoriten</span></label>
+        <span id="f-anzahl" class="mono"></span>
+      </div>
+      <div class="empf-geteilt">
+        <div id="karte" data-hilfe="Weltkarte|Jeder Punkt ist ein Empfänger. Grün = Plätze frei, Orange = fast voll, Rot = voll. Der blaue Punkt bist du.\nMausrad: zoomen. Ziehen: verschieben. Klick auf einen Punkt: Details und „Verbinden“."></div>
+        <div class="empf-tabelle-rahmen">
+          <table id="empf-tabelle">
+            <thead><tr>
+              <th data-hilfe="Favorit|Klick auf den Stern: Empfänger als Favorit markieren oder Markierung entfernen.">★</th>
+              <th data-sort="name" data-hilfe="Name und Ort|Klicken auf die Überschrift: nach Namen sortieren.">Empfänger</th>
+              <th data-sort="dist" data-hilfe="Entfernung|Luftlinie von deinem Standort. Klicken: nach Entfernung sortieren.">km</th>
+              <th data-sort="frei" data-hilfe="Belegung|Belegte / vorhandene Plätze. Klicken: nach freien Plätzen sortieren.">Plätze</th>
+              <th data-sort="snr" data-hilfe="Empfangsqualität (SNR)|Signal-Rausch-Abstand in dB, gemessen vom Empfänger selbst. Höher = rauschärmer, besser. Klicken: sortieren.">SNR</th>
+              <th data-hilfe="Verbinden|Klicken: mit diesem Empfänger verbinden.">&nbsp;</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="etab versteckt" data-etab="links">
+      <p class="hinweis">Diese Empfänger lassen sich nicht vom Programm steuern. Ein Klick öffnet sie in einem neuen Browserfenster. Dort gelten deren eigene Bedienung und Regeln.</p>
+      <div id="link-liste" class="liste"></div>
+    </div>
+    <div class="etab versteckt" data-etab="standort">
+      <p class="hinweis">Der Standort wird nur auf diesem Rechner gespeichert und nur zur Berechnung der Entfernungen verwendet.</p>
+      <div class="formular">
+        <label data-hilfe="Name|Frei wählbare Bezeichnung, z. B. „Zuhause“.">Name <input id="st-name" type="text"></label>
+        <label data-hilfe="Breitengrad|Nord positiv, in Dezimalgrad, z. B. 51,16.">Breite (°N) <input id="st-lat" type="text"></label>
+        <label data-hilfe="Längengrad|Ost positiv, in Dezimalgrad, z. B. 10,45.">Länge (°O) <input id="st-lon" type="text"></label>
+        <button id="st-speichern" class="taste" data-hilfe="Speichern|Klicken: Standort übernehmen und Entfernungen neu berechnen.">Übernehmen</button>
+      </div>
+      <p class="hinweis">Tipp: Die Koordinaten deines Wohnorts findest du z. B. auf openstreetmap.org (Rechtsklick → „Adresse anzeigen“).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ Dialog: Anleitung ============================ -->
+<div id="dlg-anleitung" class="dialog versteckt" role="dialog" aria-label="Bedienungsanleitung">
+  <div class="dialog-kasten gross">
+    <div class="dialog-kopf"><h2>Bedienungsanleitung</h2><button class="taste schliessen" data-hilfe="Schließen|Klicken oder Esc: Anleitung schließen.">✕</button></div>
+    <iframe id="anleitung-rahmen" title="Bedienungsanleitung"></iframe>
+  </div>
+</div>
+
+<!-- ============================ Dialog: Speicherplatz benennen ============================ -->
+<div id="dlg-funk" class="dialog versteckt" role="dialog" aria-label="Bild oder Karte groß">
+  <div class="dialog-kasten gross">
+    <div class="dialog-kopf"><h2 id="funk-gross-titel">Ansicht</h2><button class="taste schliessen" data-hilfe="Schließen|Klicken oder Esc: große Ansicht schließen.">✕</button></div>
+    <div id="funk-gross" class="funk-gross"></div>
+  </div>
+</div>
+
+<div id="dlg-speicher" class="dialog versteckt" role="dialog" aria-label="Speicherplatz">
+  <div class="dialog-kasten klein">
+    <div class="dialog-kopf"><h2>Speicherplatz <span id="sp-nr"></span></h2><button class="taste schliessen">✕</button></div>
+    <div class="formular">
+      <label>Name <input id="sp-name" type="text" maxlength="40"></label>
+      <p class="hinweis" id="sp-info"></p>
+      <button id="sp-ok" class="taste" data-hilfe="Speichern|Klicken: aktuelle Frequenz und Betriebsart unter diesem Namen speichern.">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div id="tooltip" class="tooltip versteckt"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="lang/en.js?v=1.6.0"></script>
+<script src="sprache.js?v=1.6.0"></script>
+<script src="designs.js?v=1.6.0"></script>
+<script src="auswahl.js?v=1.6.0"></script>
+<script src="wasserfall.js?v=1.6.0"></script>
+<script src="empfaenger.js?v=1.6.0"></script>
+<script src="morse.js?v=1.6.0"></script>
+<script src="woerterbuch.js?v=1.6.0"></script>
+<script src="klartext.js?v=1.6.0"></script>
+<script src="klartext_en.js?v=1.6.0"></script>
+<script src="funkarten.js?v=1.6.0"></script>
+<script src="dek_rtty.js?v=1.6.0"></script>
+<script src="dek_navtex.js?v=1.6.0"></script>
+<script src="dek_fax.js?v=1.6.0"></script>
+<script src="dek_sstv.js?v=1.6.0"></script>
+<script src="dek_psk31.js?v=1.6.0"></script>
+<script src="dek_ft8.js?v=1.6.0"></script>
+<script src="dek_dcf77.js?v=1.6.0"></script>
+<script src="dek_ncdxf.js?v=1.6.0"></script>
+<script src="dek_drm.js?v=1.6.0"></script>
+<script src="app.js?v=1.6.0"></script>
+</body>
+</html>

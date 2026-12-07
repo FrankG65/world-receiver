@@ -1,0 +1,247 @@
+/* Kontrast-Korrekturen nach automatischer WCAG-Prüfung (05.12.2026). Wird nach den Design-Dateien geladen. */
+/* Werte (Uhren, Reglerwerte, Frequenzen in Listen) dort, wo die Anzeigefarbe auf dem Gehäuse nicht lesbar ist */
+body[data-design="detektor"] { --wert-farbe: #e8c46a; }
+body[data-design="pc90"] { --wert-farbe: #000080; }
+body[data-design="roehre"] { --wert-farbe: #ffe3a8; }
+body[data-design="truhe"] { --wert-farbe: #f3d27a; }
+body[data-design="scanner"] { --wert-farbe: #ffffff; }
+body[data-design="labor"] { --wert-farbe: #0b3d7a; }
+body[data-design="marine"] { --wert-farbe: #ffc46b; }
+body[data-design="hifi70"] { --wert-farbe: #062a5e; }
+body[data-design="mars"] { --wert-farbe: #ffd9a8; }
+body[data-design="skeuo"] { --wert-farbe: #f4ead9; }
+body[data-design="skeuo"] .leiste .uhr b { color: #0b3d7a; }
+.morse-werte small { color: var(--anz-text); opacity: .8; }
+/* aktive Tasten: Schrift/Grund kräftiger, damit mindestens 4,5:1 erreicht wird */
+body[data-design="profi"] { --taste-aktiv-bg: linear-gradient(180deg, #17795d, #0e5341); }
+body[data-design="quanten"] { --taste-aktiv-bg: linear-gradient(135deg, #0070c0, #6a3dd4); }
+body[data-design="cyber"] { --taste-aktiv-text: #12001d; }
+body[data-design="touch"] { --taste-aktiv-bg: #1c64c4; }
+body[data-design="handy"] { --taste-aktiv-bg: #2563d6; }
+body[data-design="glas"] { --taste-aktiv-bg: linear-gradient(135deg, #5a1fcf, #007aa6); }
+body[data-design="mars"] { --taste-aktiv-text: #1a0700; --taste-text: #1a0904; }
+body[data-design="skeuo"] { --taste-bg: linear-gradient(180deg, #2c6fb3 0%, #164f8c 50%, #0a3a6c 51%, #1b5592 100%); }
+body[data-design="scanner"] { --platte: #5d6166; --platte-muster: linear-gradient(180deg, #676b70, #53575c); }
+body[data-design="hifi70"] .uhr b { color: #062a5e; }
+body[data-design="mars"] .taste.aktiv, body[data-design="mars"] #btn-verbinden.aktiv { color: #1a0700; }
+body[data-design="scanner"] .logo, body[data-design="scanner"] #wf-block .schalter span { color: #fff; }
+body[data-design="touch"] #empf-info { min-width: 0; overflow: hidden; }
+
+/* Rechte Leiste: garantiert lesbar – keine Deckkraft-Abschwächung, keine kursive Dünnschrift, mindestens 13 px */
+#morse .morse-text, #morse .klartext-text { color: var(--anz-text); }
+#morse .morse-text { font-size: max(16px, 1.1em); }
+#morse .klartext-text, #morse .klartext-text .kt { font-size: 14px; line-height: 1.35; }
+#morse .m-kopf, #morse .kt-kopf { opacity: 1 !important; color: var(--anz-text) !important; font-size: 13px !important; font-weight: 700; }
+#morse .kt, #morse .kt b { opacity: 1 !important; color: var(--anz-text) !important; font-style: normal !important; }
+#morse .kt-stoer, #morse .kt-lesefehler { font-size: 13px !important; color: var(--anz-text) !important; }
+#morse .kt-stoer b, #morse .kt-lesefehler b { text-decoration: line-through; text-decoration-thickness: 1px; }
+#morse .kt-wort b { text-decoration: underline dotted; }
+#morse .morse-werte small, #morse .morse-werte b { opacity: 1 !important; color: var(--anz-text) !important; }
+#morse .morse-werte small { font-size: 12px; font-weight: 600; }
+#morse .leer { color: var(--anz-text) !important; opacity: 1 !important; font-size: 13px; }
+#morse .spot-info { font-size: 13px; color: var(--anz-text); background: var(--anz-bg); border: 1px solid var(--anz-rand); border-radius: 8px; padding: 5px 8px; font-weight: 600; }
+#morse .block-titel, #morse .morse-kopf, #morse .schalter span { color: var(--text) !important; }
+.smeter-text { font-variant-numeric: tabular-nums; white-space: pre; min-width: 18ch; text-align: center; display: inline-block; }
+body[data-design="mars"] { --taste-text: #0d0400; }
+body[data-design="scanner"] { --taste-aktiv-bg: linear-gradient(180deg, #c9440d, #8f2c05); }
+body[data-design="skeuo"] .taste.aufnahme { --taste-bg: linear-gradient(180deg, #c62828 0%, #a01818 50%, #7d0f0f 51%, #9e2020 100%); }
+.liste .eintrag .f { font-weight: 700; }
+body[data-design="hifi70"] .liste .eintrag .f { color: #04204a; }
+body[data-design="handy"] .smeter-text { min-width: 14ch; font-size: .85em; }
+/* Kopfleiste darf in schmalen Fenstern umbrechen, damit nichts überlappt */
+@media (max-width: 1500px) { #kopf { flex-wrap: wrap; row-gap: 6px; } #empf-info { min-width: 220px; } }
+
+/* Prüfliste 05.12.2026: aktive Mars-Tasten unten heller (vorher 4,1:1), Hinweis „Wortabstände ergänzt“ erbt Spaltenfarbe (Design 2 vorher 1,3:1) */
+body[data-design="mars"] { --taste-aktiv-bg: linear-gradient(180deg, #ff8a45, #e2601c); }
+.klartext-text .kt small { color: inherit; opacity: 1; font-style: italic; font-size: .9em; }
+
+/* ---------- Morse- und Klartext-Spalte: eine Zeile pro Wort, neueste oben (Version 1.4) ---------- */
+#morse .morse-text, #morse .klartext-text { padding: 0 6px 6px; position: relative; }
+#morse .m-zeile, #morse .kt-zeile { display: block; box-sizing: border-box; padding: 3px 2px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--anz-text) 22%, transparent); white-space: normal; }
+#morse .m-zeit { display: block; font: 600 11px/1.3 var(--schrift-anz); color: var(--anz-text); letter-spacing: .02em; text-shadow: none; opacity: 1; }
+#morse .m-wort { font-weight: 700; word-break: break-all; }
+#morse .m-live { background: color-mix(in srgb, var(--anz-text) 12%, transparent); }
+#morse .m-cursor { animation: m-blink 1s steps(1) infinite; margin-left: 1px; }
+@keyframes m-blink { 50% { opacity: 0; } }
+#morse .kt-zeile .kt { padding: 1px 0; }
+#morse .kt-warte, #morse .kt-teil { font-style: italic !important; }
+#morse .m-trenn { display: block; box-sizing: border-box; font: 700 11px/1.3 var(--schrift-anz); color: var(--anz-text);
+  border-bottom: 2px solid var(--anz-text); padding: 6px 2px 2px; white-space: normal; text-shadow: none; }
+#morse .neu-hinweis { position: sticky; top: 0; z-index: 3; display: block; width: 100%; margin: 0 0 2px; padding: 4px 6px;
+  border: 0; border-radius: 0 0 6px 6px; background: var(--anz-text); color: var(--anz-bg); font: 700 12px/1.3 var(--schrift); cursor: pointer; }
+#morse .neu-hinweis.versteckt { display: none !important; }
+#morse .leer { color: var(--anz-text) !important; opacity: 1 !important; white-space: normal; padding-top: 6px; }
+
+/* Design 21: „Schritt“ stand direkt auf den hellen Strahlen der Skala -> dunkles Schild */
+body[data-design="detektor"] #knopf-block .schritt-wahl { background: rgba(10, 8, 6, .92); border: 1px solid #c9a24a; border-radius: 8px; padding: 3px 8px; position: relative; z-index: 1; }
+body[data-design="detektor"] #knopf-block .schritt-wahl label { color: #f3dca0; font-weight: 700; text-shadow: none; }
+
+/* Design 28: S-Meter untereinander statt nebeneinander -> die Skala kann nicht mehr springen und ist größer */
+body[data-design="handy"] #smeter-block { flex-direction: column; gap: 4px; }
+body[data-design="handy"] #smeter { max-width: 230px; }
+body[data-design="handy"] .smeter-text { width: 16ch; min-width: 16ch; text-align: center; font-size: .95em; }
+
+/* Speicherplätze: kleine Zeile (Frequenz · Betriebsart) in der Schriftfarbe der Taste statt blass */
+.sp .sp-haupt small { color: inherit !important; opacity: 1 !important; }
+
+/* Klartext: neue Kategorien (Version 1.4) */
+#morse .kt-kennung { border-left: 3px solid var(--anz-text); padding-left: 5px; font-weight: 600; }
+#morse .kt-vermutet { font-style: italic !important; }
+#morse .kt-vermutet b { text-decoration: underline dotted; }
+
+/* Fehlermeldung in der Kopfleiste: Schriftfarbe der Leiste behalten (Warnfarbe war auf farbigen Leisten unlesbar), Warnung als Rahmen */
+#status.fehler #status-text { color: inherit !important; font-weight: 700; border: 2px solid var(--warn); border-radius: 6px; padding: 0 6px; }
+/* Zeitstempel über jedem Wort: etwas größer und fett (dünne 11-px-Schrift wirkte zu blass) */
+#morse .m-zeit, #morse .m-trenn { font-size: 12px; font-weight: 700; }
+
+/* Hinweisleiste Verbindung (Version 1.5): Warnung vor Inaktivitäts-Trennung, Neuverbinden, Ausweichen */
+#verbindungs-hinweis { position: fixed; top: 54px; left: 50%; transform: translateX(-50%); z-index: 50; max-width: min(900px, 94vw);
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 14px; border-radius: 10px;
+  background: var(--anz-bg); color: var(--anz-text); border: 2px solid var(--warn); box-shadow: 0 6px 24px rgba(0,0,0,.5);
+  font: 700 14px/1.35 var(--schrift); }
+#verbindungs-hinweis span { flex: 1 1 260px; }
+
+/* ---------- Auswertung weiterer Funkarten (Version 1.5) ---------- */
+#morse .auswertung-zeile { margin: 2px 0 4px; }
+#morse .auswertung-zeile .auswahl, #morse .funk-steuer .auswahl { width: 100%; }
+#morse .auswertung-zeile .auswahl-knopf, #morse .funk-steuer .auswahl-knopf { width: 100%; text-align: left; font-weight: 700; }
+#morse .funk-steuer { display: flex; flex-direction: column; gap: 4px; margin-bottom: 4px; }
+#morse .funk-steuer.versteckt { display: none; }
+#morse .funk-optionen { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+#morse .funk-option { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text); }
+#morse .funk-option .auswahl-knopf { min-width: 64px; padding: 2px 6px; font-size: 12px; }
+#morse .funk-ansicht { flex: 1; min-height: 160px; overflow-y: auto; background: var(--anz-bg); border: 1px solid var(--anz-rand); border-radius: 10px; padding: 6px; color: var(--anz-text); display: flex; flex-direction: column; gap: 8px; }
+#morse .funk-ansicht.versteckt { display: none; }
+#morse .funk-bild { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+#morse .funk-bild figcaption { font: 700 12px/1.3 var(--schrift-anz); color: var(--anz-text); }
+#morse .funk-canvas { width: 100%; height: auto; image-rendering: auto; background: #000; border-radius: 4px; }
+#morse .funk-karten-kopf { justify-content: space-between; align-items: center; }
+#morse .funk-karten-info { font: 700 12px var(--schrift-anz); color: var(--anz-text); }
+#morse .funk-karte { flex: 1; min-height: 260px; border-radius: 6px; }
+#morse .kt-leer { opacity: 1; }
+.funk-gross { flex: 1; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 10px; }
+.funk-gross-bild { max-width: 100%; height: auto; background: #000; }
+.funk-gross-karte { width: 100%; height: 100%; min-height: 70vh; }
+#morse .m-erkl { display: block; font: 400 12.5px/1.35 var(--schrift); color: var(--anz-text); opacity: 1; margin-top: 2px; white-space: normal; }
+#morse .funk-option .auswahl-knopf { padding-right: 20px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Knöpfe unter der Morse-Spalte: Kopieren und Löschen immer nebeneinander auf gleicher Höhe (Wunsch des Auftraggebers 05.12.2026) */
+#morse .morse-knoepfe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+#morse .knopf-paar { display: flex; gap: 6px; flex-wrap: nowrap; margin-left: auto; }
+#morse .knopf-paar .taste { white-space: nowrap; padding: 4px 9px; }
+#morse .morse-knoepfe { align-content: flex-end; }
+/* Karte darf in niedrigen Leisten (Smartphone-Design) schrumpfen, sonst ragt das Feld unten heraus */
+#morse .funk-ansicht { min-height: 0; }
+#morse .funk-karte { min-height: 140px; }
+
+/* Fußzeilen beider Spalten als Raster mit zwei Zeilen (Wunsch des Auftraggebers 05.12.2026, 14:28):
+   Zeile 1: [☑ Auto]                 | [☑ Klartext]
+   Zeile 2: [⧉ Kopieren][🗑 Löschen]  | [☐ Störungen aus]
+   alles linksbündig, Zeile 2 in beiden Spalten gleich hoch und mittig ausgerichtet */
+#morse .morse-knoepfe { display: grid !important; grid-template-columns: max-content; grid-template-rows: 26px 34px;
+  row-gap: 6px; align-items: center; justify-content: start; justify-items: start; min-height: 0 !important; }
+#morse .fuss-auto, #morse .fuss-klartext { grid-row: 1; margin: 0; }
+#morse .knopf-paar, #morse .fuss-stoer { grid-row: 2; margin: 0; }
+#morse .knopf-paar { display: flex; gap: 6px; margin-left: 0 !important; }
+#morse .knopf-paar .taste { display: inline-flex; align-items: center; gap: 5px; height: 32px; line-height: 1; padding: 0 10px; }
+#morse .knopf-paar .ik { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; font-size: 14px; line-height: 1; }
+#morse .knopf-paar .tx { line-height: 1; }
+#morse .schalter { display: inline-flex; align-items: center; gap: 6px; }
+#morse .morse-knoepfe .schalter input { margin-left: 0; }
+/* Wunsch des Auftraggebers 17:22: „Löschen“ rechtsbündig mit dem Ausgabefeld, „Kopieren“ linksbündig unter „Auto“ */
+#morse .morse-knoepfe { grid-template-columns: 1fr; }
+#morse .knopf-paar { justify-self: stretch; justify-content: space-between; }
+#morse .leer { word-break: normal; overflow-wrap: anywhere; hyphens: auto; }
+
+/* ⓘ-Info zu Meldungen (Vorgabe 32): aufklappbares Feld mit Grund, Originalmeldung, was das Programm tut, was du tun kannst */
+.info-knopf { flex: 0 0 auto; }
+#verbindungs-hinweis .info-feld { flex: 1 1 100%; margin-top: 4px; padding: 8px 10px; border-top: 1px solid var(--warn); font: 400 13px/1.45 var(--schrift); color: var(--anz-text); }
+#verbindungs-hinweis .info-feld p { margin: 2px 0; }
+#status .status-info { position: relative; margin-left: 8px; display: inline-flex; align-items: center; }
+#status .status-info .info-knopf { padding: 1px 8px; font-size: 12px; }
+#status .status-info .info-feld { position: absolute; left: 0; bottom: 130%; width: min(640px, 80vw); z-index: 60; padding: 10px 12px; border-radius: 8px;
+  background: var(--anz-bg); color: var(--anz-text); border: 2px solid var(--warn); box-shadow: 0 6px 24px rgba(0,0,0,.5); font: 400 13px/1.45 var(--schrift); }
+#status .status-info .info-feld p { margin: 2px 0; }
+
+/* Zeile „Rauschsperre ab S6 (−91 dBm)“ unter dem S-Meter: immer gleich hoch (kein Springen), nur bei aktiver Sperre beschriftet */
+.smeter-sperre { min-height: 1.4em; line-height: 1.4em; font: 700 12px/1.4em var(--schrift); color: var(--anz-text); text-align: center; white-space: nowrap; }
+.smeter-sperre.an::before { content: "● "; color: #ffcc00; }
+.smeter-sperre.zu { font-style: italic; }
+body[data-design="truhe"] #smeter-block .smeter-sperre.an { color: #ffe8a8; background: rgba(4, 20, 8, .88); border-radius: 8px; padding: 0 8px; margin-top: 3px; }
+body[data-design="schiene"] #smeter-block { flex-wrap: wrap; justify-content: center; }
+body[data-design="schiene"] #smeter-block .smeter-sperre { flex-basis: 100%; order: 3; }
+body[data-design="truhe"] #smeter-block .smeter-sperre { margin-top: 3px; }
+
+/* ---------- Waagerechtes Abstimmrad unter dem Drehknopf (Version 1.5.6) ---------- */
+#knopf-block .knopf-saeule { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.daumenrad { position: relative; width: 170px; height: 30px; border-radius: 6px; overflow: hidden; cursor: ew-resize; touch-action: none;
+  border: 2px solid var(--knopf-rand, #000); background: var(--knopf-bg, #555); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 4px 10px rgba(0,0,0,.45); }
+.daumenrad:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+/* Rillen (Rändelung): laufen beim Abstimmen seitlich mit */
+.daumenrad-rillen { position: absolute; inset: 0; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 2px, rgba(0,0,0,.42) 2px 4px, transparent 4px 8px); }
+/* Markierung, die mitläuft (wie der Punkt am Drehknopf) */
+.daumenrad-marke { position: absolute; top: 3px; bottom: 3px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--knopf-marke, #2c9); box-shadow: 0 0 5px var(--knopf-marke, #2c9); }
+/* Walzen-Schattierung: oben und unten dunkel, Mitte hell – wirkt wie ein liegender Zylinder */
+.daumenrad-glanz { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.65) 0%, rgba(0,0,0,.15) 30%, rgba(255,255,255,.18) 48%, rgba(0,0,0,.15) 66%, rgba(0,0,0,.7) 100%); }
+body[data-design="handy"] .daumenrad { width: 120px; height: 24px; }
+body[data-design="schiene"] .daumenrad, body[data-design="kontrast"] .daumenrad { width: 150px; }
+body[data-design="kontrast"] .daumenrad { border-width: 3px; }
+/* Beim Ziehen an Knopf oder Abstimmrad nichts markieren */
+.daumenrad, .drehknopf { user-select: none; -webkit-user-select: none; }
+body.zieht, body.zieht * { user-select: none !important; -webkit-user-select: none !important; }
+/* Schieberegler und Bedienknöpfe: Ziehen markiert keinen Text; Textspalten bleiben markierbar */
+input[type="range"], .taste, .gruppe-titel, .block-titel, label.mini, #wf-flaeche, .wf-leiste { user-select: none; -webkit-user-select: none; }
+#morse .morse-text, #morse .klartext-text, #morse .morse-text *, #morse .klartext-text * { user-select: text; -webkit-user-select: text; }
+
+/* Sprachumschalter DE/EN in der Kopfleiste (06.12.2026): eine Taste im Stil des Designs, sie zeigt die andere Sprache */
+.sprach-wahl { flex: 0 0 auto; white-space: nowrap; }
+/* Design „Touch“ bei 1366 px: Mit den kürzeren englischen Beschriftungen passt die Kopfleiste knapp in eine Zeile und drückte
+   den Empfängernamen auf wenige Pixel zusammen – Mindestbreite, damit die Leiste stattdessen umbricht (06.12.2026) */
+body[data-design="touch"] #empf-info { min-width: 12em; }
+/* Design „Detektor“: Die obere Zeile der Skala (Band, Betriebsart …) lief links in den runden dunklen Rahmen
+   („AFU 17 m“ teils unlesbar, gefunden beim Sprachtest 06.12.2026) – nach innen rücken */
+body[data-design="detektor"] #anzeige .anz-zeile1 { padding: 1.1em 3% 0 5%; }
+/* Design „Smartphone-App“ (27): Die Randleiste war fest 420 px hoch – bei Fenstern bis ca. 1600 px Breite schob sich das
+   Ausgabefeld über „Auto“, „Kopieren“ und „Löschen“ (nicht anklickbar). Jetzt wächst die Leiste mit, Ausgabefelder mind. 220 px (06.12.2026). */
+body[data-design="handy"] #morse { height: auto; max-height: none; overflow: visible; }
+body[data-design="handy"] #morse .morse-text, body[data-design="handy"] #morse .klartext-text { min-height: 220px; }
+/* Fußzeile (Auto / Kopieren / Löschen) nie zusammendrücken: In schmalen, niedrigen Fenstern (z. B. Design 9 und 15 bei 1366 × 768)
+   schob sich sonst das Ausgabefeld über „Auto“ (gefunden bei der PDF-/Dokuprüfung 06.12.2026) */
+#morse .morse-knoepfe { flex-shrink: 0; min-height: 66px !important; }
+#morse .morse-text { min-height: 60px; }   /* darf in niedrigen Fenstern schrumpfen, statt Fußzeile oder Nachbarspalte zu überdecken */
+body[data-design="handy"] #morse .morse-text, body[data-design="handy"] #morse .klartext-text { min-height: 220px; }
+/* Randleiste untereinander (Fenster bis 1750 px): Beide Spalten behalten ihre Mindesthöhe; reicht die Fensterhöhe nicht
+   (z. B. Wetterfax mit vielen Optionen bei 1366 × 768), wächst die Leiste mit und die Seite blättert – kein Feld überdeckt
+   mehr die Knöpfe der anderen Spalte (06.12.2026) */
+@media (max-width: 1750px) {
+  #morse { grid-template-rows: minmax(min-content, 1.2fr) minmax(min-content, 1fr); }
+  #morse { max-height: none; }   /* Leiste wächst mit, wenn das Fenster zu niedrig ist; dann blättert die Seite */
+  #morse .morse-text, #morse .klartext-text, #morse .funk-ansicht { max-height: 320px; }   /* Textfelder blättern selbst, die Leiste wächst nicht mit dem Text (feste Höhe, damit Bildschirmfotos über die ganze Seite gleich bleiben) */
+}
+/* Design 4 „Retro 70er Hi-Fi“: aktive Taste – oberer Verlauf war zu hell für weiße Schrift (3,7 : 1), jetzt ≥ 4,5 : 1 */
+body[data-design="hifi70"] { --taste-aktiv-bg: linear-gradient(180deg, #1f6fd6, #0a4fb0); }
+/* Design 20 „Detektor“: obere Skalenzeile auch bei schmalen Fenstern unterhalb des runden Rahmens */
+body[data-design="detektor"] #anzeige .anz-zeile1 { padding-top: 1.6em; padding-left: 7%; }
+/* Design 14 „Neon-Cyberpunk“: schräg gestellte Tafel ragte bei 1366 px um 1 Bildpunkt über den Rand (waagerechtes Blättern) */
+body[data-design="cyber"] { overflow-x: clip; }
+
+/* Design 24 „PC-Software der 90er“: Fenstertitel im englischen Modus englisch (die deutschen stehen in designs_epochen.css) */
+body[data-design="pc90"][data-sprache="en"] #anzeige::before { content: "Frequency.exe"; }
+body[data-design="pc90"][data-sprache="en"] #smeter-block::before { content: "Signal strength"; }
+body[data-design="pc90"][data-sprache="en"] #knopf-block::before { content: "Tuning"; }
+body[data-design="pc90"][data-sprache="en"] #tastenfeld::before { content: "Keypad"; }
+body[data-design="pc90"][data-sprache="en"] #modi::before { content: "Mode"; }
+body[data-design="pc90"][data-sprache="en"] #g-bw::before { content: "Filter"; }
+body[data-design="pc90"][data-sprache="en"] #g-vol::before { content: "Volume"; }
+body[data-design="pc90"][data-sprache="en"] #g-sq::before { content: "Squelch"; }
+body[data-design="pc90"][data-sprache="en"] #g-agc::before { content: "Gain control"; }
+body[data-design="pc90"][data-sprache="en"] #g-rec::before { content: "Recording"; }
+body[data-design="pc90"][data-sprache="en"] #g-rundfunk::before { content: "Broadcast bands"; }
+body[data-design="pc90"][data-sprache="en"] #g-amateur::before { content: "Amateur radio"; }
+body[data-design="pc90"][data-sprache="en"] #g-dienste::before { content: "Services"; }
+body[data-design="pc90"][data-sprache="en"] #wf-block::before { content: "Waterfall - Spectrum"; }
+body[data-design="pc90"][data-sprache="en"] #jetzt-block::before { content: "What's on now?"; }
+body[data-design="pc90"][data-sprache="en"] #speicher-block::before { content: "Memories"; }
+body[data-design="pc90"][data-sprache="en"] #morse::before { content: "Morse decoder and plain text"; }

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Digimodi Testseite</title>
+<!-- Testseite für programm/web/dek_ft8.js (wird von tools/tests/test_digimodi.py per Playwright geöffnet) -->
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 16px; background: #fff; color: #111; }
+  .zeile { font-family: monospace; margin-top: 6px; }
+  .kt { color: #444; margin-left: 2em; }
+  .ruf .kt { color: #064; }
+</style>
+<script src="../../programm/web/funkarten.js"></script>
+<script src="../../programm/web/klartext.js"></script>
+<script src="../../programm/web/dek_ft8.js"></script>
+</head>
+<body>
+<h3>dek_ft8.js – Testlauf</h3>
+<div id="status"></div>
+<div id="aus"></div>
+<script>
+"use strict";
+function testInfo() {
+  return { ids: FUNKARTEN.map(f => f.id), funkarten: FUNKARTEN.map(f => ({ id: f.id, art: f.art, server: f.server, modus: f.modus,
+    filter: f.filter, stationen: f.stationen, hilfe: f.hilfe, werte: f.werte })) };
+}
+function lauf(id, ergebnisse) {
+  const r = { gesendet: [], zeilen: [], karte: [], status: [] };
+  const aus = document.getElementById("aus");
+  const ausgabe = {
+    zeichen() {}, bild() {}, bildNeu() {},
+    zeile(text, extra) {
+      r.zeilen.push({ text, extra });
+      const d = document.createElement("div"); d.className = "zeile " + (extra && extra.art || "");
+      d.innerHTML = "<div></div><div class='kt'></div>";
+      d.children[0].textContent = text; d.children[1].textContent = extra && extra.klartext || "";
+      aus.prepend(d);
+    },
+    status(s) { r.status.push(s); document.getElementById("status").textContent = JSON.stringify(s); },
+    karte(p) { r.karte = p; },
+    senden(o) { r.gesendet.push(o); },
+    frequenz() { return 14074; }, modus() { return "usb"; },
+  };
+  const f = FUNKARTEN.find(x => x.id === id);
+  const dek = f.erstelle(ausgabe);
+  let t = Date.parse("2026-12-05T11:10:00Z");
+  dek.jetzt = () => t;
+  dek.serverDaten({ type: "digi", modus: id, ereignis: "status", text: "warte auf Schlitzbeginn", naechster_slot_in: 7.2 });
+  dek.serverDaten({ type: "digi", modus: id === "ft8" ? "ft4" : "ft8", ereignis: "ergebnis", slot: "00:00:00",
+                    eintraege: [{ zeit: "00:00:00", snr: 0, text: "CQ FALSCH", ruf: "X1X", lat: 1, lon: 1 }] });  // fremder Modus: ignorieren
+  for (const e of ergebnisse) {
+    t += id === "wspr" ? 120000 : 15000;
+    dek.serverDaten(e);
+    dek.serverDaten({ type: "digi", modus: id, ereignis: "status", text: "sammle Ton", naechster_slot_in: 3.4 });
+  }
+  const karteVorAlt = r.karte;
+  // nach Ablauf des Kartenfensters + einem leeren Schlitz müssen alte Stationen verschwinden
+  t += (id === "wspr" ? 31 : 16) * 60000;
+  dek.serverDaten({ type: "digi", modus: id, ereignis: "ergebnis", slot: "23:59:45", eintraege: [] });
+  r.alt_entfernt = r.karte.length === 0 && karteVorAlt.length > 0;
+  r.karte = karteVorAlt;
+  r.zeilen_test = r.zeilen.length;
+  dek.stop();
+  return r;
+}
+window.testBereit = true;
+</script>
+</body>
+</html>

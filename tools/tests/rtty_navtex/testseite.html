@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Test RTTY/NAVTEX</title></head>
+<body>
+<p>Testseite für dek_rtty.js und dek_navtex.js (wird von tools/tests/test_rtty_navtex.py per Playwright benutzt).</p>
+<script src="../../../programm/web/funkarten.js"></script>
+<script src="../../../programm/web/dek_rtty.js"></script>
+<script src="../../../programm/web/dek_navtex.js"></script>
+<script>
+"use strict";
+// Ton (16-Bit, Base64) in 512er-Blöcken an den Dekoder geben und alles Ausgegebene sammeln.
+function dekodiere(id, b64, rate, optionen, khz, modus) {
+  const roh = atob(b64), n = roh.length >> 1, x = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let v = roh.charCodeAt(2 * i) | (roh.charCodeAt(2 * i + 1) << 8); if (v > 32767) v -= 65536; x[i] = v / 32768; }
+  const erg = { text: "", zeilen: [], status: [], erkanntBloecke: 0, bloecke: 0, statusAufrufe: 0, ersteZeichenBei: null };
+  let pos = 0;
+  const ausgabe = {
+    zeichen(t) { if (erg.ersteZeichenBei === null && t.trim()) erg.ersteZeichenBei = pos / rate; erg.text += t; },
+    zeile(t, e) { erg.zeilen.push({ t: +(pos / rate).toFixed(1), text: t, extra: e || {} }); },
+    status(s) { erg.statusAufrufe++; erg.letzterStatus = s; if (s.erkannt) erg.erkanntBloecke++; erg.status.push([+(pos / rate).toFixed(2), s.erkannt, s.text]); },
+    frequenz() { return khz || 0; }, modus() { return modus || "usb"; },
+  };
+  const f = FUNKARTEN.find(q => q.id === id);
+  const dek = f.erstelle(ausgabe);
+  for (const [k, v] of Object.entries(optionen || {})) dek.option(k, v);
+  const t0 = performance.now();
+  for (; pos < n; pos += 512) { dek.audio(x.subarray(pos, Math.min(n, pos + 512)), rate); erg.bloecke++; }
+  erg.rechenzeit = (performance.now() - t0) / 1000;
+  erg.dauer = n / rate;
+  erg.status = window.__alle ? erg.status.filter((s,i)=>i%2===0) : erg.status.filter((s, i) => i % 8 === 0 || s[1] !== (erg.status[i - 1] || [])[1]).slice(-60);
+  erg.info = { name: f.name, stationen: f.stationen.length, optionen: (f.optionen || []).map(o => o.id) };
+  return erg;
+}
+</script>
+</body></html>

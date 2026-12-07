@@ -1,0 +1,41 @@
+# Python-Umgebung, Zwischenspeicher / Python environment, caches
+tools/venv/
+__pycache__/
+*.pyc
+
+# Selbst gebaute oder heruntergeladene Werkzeuge (setup.sh) / tools built or downloaded by setup.sh
+tools/bin/
+tools/src/
+tools/fftw/
+tools/ft8/
+tools/wspr/
+tools/pandoc-*/
+tools/tmp/
+tools/ggmorse/ggmorse_stream
+
+# Persönliche Einstellungen, Protokolle, Laufzeit-Zwischenspeicher / personal settings, logs, runtime cache
+programm/daten/einstellungen.json
+programm/daten/verbindung.log
+programm/daten/cache/
+*.log
+
+# Aufnahmen und Testergebnisse / recordings and test results
+*.wav
+*.wav.txt
+tools/tests/aufnahmen/
+!tools/tests/aufnahmen/morse_kuenstlich/
+tools/tests/aufnahmen/morse_kuenstlich/*.wav
+tools/tests/ergebnis_*/
+tools/tests/test_einstellungen*.json
+
+# Veröffentlichungsordner im Arbeitsstand / publication folder inside the working copy
+github/
+
+# Windows-Paket (gebaut mit tools/windows_paket_bauen.sh) und Downloads dafür / Windows package and its downloads
+dist/
+tools/win/
+tools/windows_vm/*.iso
+tools/windows_vm/*.qcow2
+tools/windows_vm/qmp.sock
+tools/windows_vm/vm.log
+tools/windows_vm/unattend/test/*.zip

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Test Fax/SSTV</title></head>
+<body>
+<p>Testseite für dek_fax.js und dek_sstv.js (wird von test_fax_sstv.py über Playwright gesteuert).</p>
+<script src="../../../programm/web/funkarten.js"></script>
+<script src="../../../programm/web/dek_fax.js"></script>
+<script src="../../../programm/web/dek_sstv.js"></script>
+<script>
+"use strict";
+// Testlauf: Dekoder anlegen, Ton in 512er-Blöcken einspeisen, Ausgaben sammeln
+let T = null;
+function testStart(id, optionen, rate) {
+  const f = FUNKARTEN.find(x => x.id === id);
+  T = { rate, bilder: [], titel: [], zeilen: [], status: [], statusZeit: [], rechenzeit: 0, samples: 0, letzterStatus: -1, statusZuOft: 0 };
+  const aus = {
+    bild(cv, titel) { T.bilder.push(cv); T.titel.push(titel); },
+    bildNeu() {},
+    zeile(text, extra) { T.zeilen.push([T.samples / rate, text, extra ? extra.art : ""]); },
+    zeichen() {},
+    status(s) {
+      const t = T.samples / rate;
+      if (T.letzterStatus >= 0 && t - T.letzterStatus < 0.2) T.statusZuOft++;
+      T.letzterStatus = t;
+      T.status.push([t, s.erkannt, s.text, s.werte.join(" / ")]);
+    },
+    frequenz() { return 0; }, modus() { return "usb"; },
+  };
+  T.dek = f.erstelle(aus);
+  for (const [k, v] of Object.entries(optionen || {})) T.dek.option(k, v);
+  return f.name;
+}
+function testOption(k, v) { T.dek.option(k, v); }
+function testFuettern(b64) {
+  const bin = atob(b64), n = bin.length >> 1;
+  const x = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v > 32767) v -= 65536; x[i] = v / 32768; }
+  const t0 = performance.now();
+  for (let i = 0; i < n; i += 512) {
+    const blk = x.subarray(i, Math.min(n, i + 512)), tb = performance.now();
+    T.dek.audio(blk, T.rate); T.samples += blk.length;
+    T.maxBlock = Math.max(T.maxBlock || 0, performance.now() - tb);
+  }
+  T.rechenzeit += performance.now() - t0;
+  return T.samples;
+}
+function testEnde(stoppen) {
+  if (stoppen && T.dek.stop) T.dek.stop();
+  return { bilder: T.bilder.map(c => c.toDataURL("image/png")), titel: T.titel, zeilen: T.zeilen,
+    status: T.status.filter((s, i) => i % 4 === 0), statusAnz: T.status.length, statusZuOft: T.statusZuOft,
+    rechenzeit: T.rechenzeit, sekunden: T.samples / T.rate, maxBlock: T.maxBlock || 0 };
+}
+</script>
+</body></html>

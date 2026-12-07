@@ -1,0 +1,61 @@
+# Baut das Windows-Paket und testet es auf einem echten Windows (GitHub-Runner „windows-latest“).
+# Builds the Windows package and tests it on real Windows (GitHub runner "windows-latest").
+# Ergebnis/result: Artefakt „Weltempfaenger-Windows“ (ZIP) unter „Actions“ → letzter Lauf / latest run.
+name: Windows-Paket
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Werkzeuge / tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq mingw-w64 zip unzip
+      - name: Python-Umgebung / Python environment
+        run: python3 -m venv tools/venv && tools/venv/bin/pip install -q -r requirements.txt
+      - name: Windows-Dekoder (FT8/FT4, WSPR) / Windows decoders
+        run: tools/windows_dekoder_bauen.sh
+      - name: Windows-Paket / Windows package
+        run: tools/windows_paket_bauen.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Weltempfaenger-Windows
+          path: dist/*.zip
+
+  testen:
+    needs: bauen
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Weltempfaenger-Windows
+      - name: Entpacken in einen Ordner mit Umlaut und Leerzeichen / extract to a folder with umlaut and space
+        shell: pwsh
+        run: Expand-Archive -Path (Get-ChildItem *.zip).FullName -DestinationPath "$env:RUNNER_TEMP\Wältempfänger Test"
+      - name: Starten per Startdatei und prüfen / start via the .bat file and check
+        shell: pwsh
+        run: |
+          $d = "$env:RUNNER_TEMP\Wältempfänger Test\Weltempfaenger"
+          $bat = "$d\Weltempfaenger starten.bat"
+          Start-Process cmd.exe -ArgumentList "/c `"`"$bat`" --kein-browser > `"$env:RUNNER_TEMP\server.log`" 2>&1`"" -WindowStyle Hidden
+          $ok = $false
+          for ($i = 0; $i -lt 60; $i++) { Start-Sleep 2; try { $r = Invoke-WebRequest http://localhost:8080/api/info -UseBasicParsing -TimeoutSec 2; $ok = $true; break } catch {} }
+          Get-Content "$env:RUNNER_TEMP\server.log"
+          if (-not $ok) { throw "Programm antwortet nicht / program does not answer" }
+          foreach ($u in "/", "/doku/", "/doku/en/", "/lang/en.js", "/anleitung_en.html", "/api/empfaenger") {
+            $r = Invoke-WebRequest "http://localhost:8080$u" -UseBasicParsing -TimeoutSec 60
+            Write-Host "$u -> $($r.StatusCode), $($r.RawContentLength) Bytes"
+            if ($r.StatusCode -ne 200) { throw "$u fehlgeschlagen" }
+          }
+      - name: Dekoder prüfen / check decoders
+        shell: pwsh
+        run: |
+          $d = "$env:RUNNER_TEMP\Wältempfänger Test\Weltempfaenger\tools"
+          & "$d\ft8\gen_ft8.exe" "CQ DL1ABC JN48" "$env:RUNNER_TEMP\t.wav" 1500
+          $o = & "$d\ft8\decode_ft8.exe" "$env:RUNNER_TEMP\t.wav"
+          Write-Host $o
+          if (-not ($o -match "CQ DL1ABC JN48")) { throw "FT8-Dekoder erkennt das Testsignal nicht" }
+          & "$d\wspr\wsprd.exe" -h 2>&1 | Select-Object -First 3

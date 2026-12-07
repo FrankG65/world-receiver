@@ -1,0 +1,8 @@
+{
+ "texte": {
+  "Meldet dem Empfänger, dass du noch da bist.": "Tells the receiver that you are still there.",
+  "Das Terminalfenster prüfen bzw. neu starten: im Projektordner ./weltempfaenger_starten.sh ausführen.": "Check the terminal window or restart: run ./weltempfaenger_starten.sh in the project folder.",
+  "22 · 1970er KW-Weltempfänger": "22 · 1970s SW world receiver"
+ },
+ "muster": []
+}

@@ -1,0 +1,3 @@
+# Weltempfänger – Python-Pakete für das Programm / Python packages for the program
+aiohttp>=3.9
+numpy>=1.24

@@ -1,0 +1,286 @@
+/* =====================================================================
+   Designs 21–30: Querschnitt durch Empfänger- und Gerätedesigns der Epochen,
+   jeweils mit eigener Anordnung der Bedienelemente
+   ===================================================================== */
+
+/* ---------- 20 · 1920er Detektor/Röhrenradio ---------- */
+body[data-design="detektor"] {
+  --bg: #5b3a1e; --bg-muster: repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 3px, rgba(255,255,255,.03) 3px 9px, rgba(0,0,0,.07) 9px 15px), linear-gradient(180deg, #7a4d27, #4a2e15);
+  --platte: #141210; --platte-muster: radial-gradient(ellipse at 30% 0, rgba(255,255,255,.08), transparent 60%); --platte-rand: #000; --platte-schatten: 0 8px 18px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
+  --text: #efe3c2; --text-schwach: #b9a97f; --akzent: #d4a43a; --akzent2: #e8c46a;
+  --anz-bg: radial-gradient(ellipse at center, #fbf1d3, #e3cf9c); --anz-text: #2b1a08; --anz-glow: none; --anz-rand: #a87d2e;
+  --taste-bg: radial-gradient(circle at 40% 30%, #3a3632, #141210 70%); --taste-text: #efe3c2; --taste-rand: #d4a43a; --taste-schatten: 0 2px 4px rgba(0,0,0,.6);
+  --taste-aktiv-bg: radial-gradient(circle at 40% 30%, #f6d77c, #b8862a 70%); --taste-aktiv-text: #2b1a08;
+  --knopf-bg: radial-gradient(circle at 38% 32%, #fff1b8, #d4a43a 35%, #8a6216 70%, #4a3208); --knopf-rand: #3b2a08; --knopf-marke: #141210;
+  --schrift: "Playfair Display", Georgia, serif; --schrift-titel: "Playfair Display", Georgia, serif; --schrift-anz: "Playfair Display", Georgia, serif;
+  --radius: 4px; --taste-radius: 50px; --frequenz-groesse: 48px; --wf-hoehe: 260px;
+  --spektrum-linie: #e8c46a; --spektrum-fuell: rgba(212,164,58,.18);
+}
+body[data-design="detektor"] #geraet {
+  grid-template-columns: 380px 1fr 1fr var(--seite-breite);
+  grid-template-areas:
+    "knopf   anz   smeter   morse"
+    "knopf   modi  modi     morse"
+    "tasten  bw    vol      morse"
+    "tasten  sq    agc      morse"
+    "rec     rf    rf       morse"
+    "dienste ham   ham      morse"
+    "wf      wf    wf       morse"
+    "jetzt   jetzt speicher morse";
+}
+body[data-design="detektor"] #knopf-block {
+  background: radial-gradient(circle at 50% 46%, transparent 128px, #efe3c2 129px, #efe3c2 131px, transparent 132px),
+              repeating-conic-gradient(from -2deg at 50% 46%, #efe3c2 0 1deg, transparent 1deg 12deg), var(--platte);
+}
+body[data-design="detektor"] #knopf-block .drehknopf { width: 220px; height: 220px; }
+body[data-design="detektor"] #anzeige { border-radius: 50% 50% 8px 8px / 30% 30% 8px 8px; }
+body[data-design="detektor"] .gruppe-titel, body[data-design="detektor"] .block-titel { color: #d4a43a; font-style: italic; letter-spacing: .05em; text-transform: none; font-size: .95em; }
+body[data-design="detektor"] .taste { font-family: "Playfair Display", serif; }
+
+/* ---------- 21 · 1950er Musiktruhe ---------- */
+body[data-design="truhe"] {
+  --bg: #2a160b; --bg-muster: repeating-linear-gradient(100deg, rgba(0,0,0,.18) 0 2px, rgba(255,210,150,.05) 2px 6px, rgba(0,0,0,.1) 6px 12px), linear-gradient(180deg, #5c3218, #2e170a);
+  --platte: #4a2812; --platte-muster: repeating-linear-gradient(95deg, rgba(0,0,0,.12) 0 2px, rgba(255,220,170,.05) 2px 8px), linear-gradient(180deg, #6b3b1c, #42230f);
+  --platte-rand: #2a160b; --platte-schatten: inset 0 1px 0 rgba(255,220,170,.25), 0 6px 14px rgba(0,0,0,.55);
+  --text: #f8e8c8; --text-schwach: #d9b67f; --akzent: #e6b856; --akzent2: #7fe08a;
+  --anz-bg: linear-gradient(180deg, #1b1209, #2c1d0e); --anz-text: #f3d27a; --anz-glow: 0 0 6px rgba(243,210,122,.6); --anz-rand: #c99a3e;
+  --taste-bg: linear-gradient(180deg, #fffdf6, #e9e1cc); --taste-text: #3a2410; --taste-rand: #b9a47c; --taste-schatten: 0 4px 0 #9c8a68;
+  --taste-aktiv-bg: linear-gradient(180deg, #e9e1cc, #d5cbb1); --taste-aktiv-text: #3a2410;
+  --knopf-bg: radial-gradient(circle at 40% 35%, #f6e7c2, #c9a96b 55%, #7a5a26); --knopf-rand: #3a2410; --knopf-marke: #3a2410;
+  --schrift-titel: "Playfair Display", Georgia, serif; --schrift-anz: "Playfair Display", Georgia, serif;
+  --radius: 16px; --taste-radius: 3px; --frequenz-groesse: 60px; --wf-hoehe: 300px;
+  --spektrum-linie: #f3d27a; --spektrum-fuell: rgba(230,184,86,.2);
+}
+body[data-design="truhe"] #geraet {
+  grid-template-columns: 1fr 1fr 1fr var(--seite-breite);
+  grid-template-areas:
+    "anz     anz   anz      morse"
+    "smeter  wf    wf       morse"
+    "knopf   wf    wf       morse"
+    "modi    modi  modi     morse"
+    "bw      vol   sq       morse"
+    "agc     rec   tasten   morse"
+    "rf      ham   dienste  morse"
+    "jetzt   jetzt speicher morse";
+}
+body[data-design="truhe"] #anzeige { border-width: 4px; border-color: #c99a3e; background-image: repeating-linear-gradient(90deg, transparent 0 59px, rgba(243,210,122,.25) 59px 60px), linear-gradient(180deg, #1b1209, #2c1d0e); }
+/* großes magisches Auge mit gut lesbarer Skala auf dunklem Grund in der Mitte */
+body[data-design="truhe"] #smeter-block { border-radius: 50%; aspect-ratio: 1; background: radial-gradient(circle, #0b2a10 0 18%, #1fd65a 19%, #7fe08a 40%, #0f5a22 70%, #071a0b 72%); box-shadow: 0 0 24px rgba(31,214,90,.45), inset 0 0 20px rgba(0,0,0,.8); }
+body[data-design="truhe"] #smeter { max-width: 78%; background: rgba(4, 20, 8, .88); border-radius: 16px; padding: 4px; box-shadow: 0 0 0 2px #c99a3e; }
+body[data-design="truhe"] #smeter-block .smeter-text { color: #ffe8a8; background: rgba(4, 20, 8, .88); padding: 3px 10px; border-radius: 10px; margin-top: 6px; text-shadow: none; font-weight: 700; }
+/* Klaviertasten */
+body[data-design="truhe"] #modi .knopfreihe { gap: 2px; justify-content: center; }
+body[data-design="truhe"] #modi .taste { width: 92px; height: 74px; display: flex; align-items: flex-end; justify-content: center; border-radius: 0 0 8px 8px; font-family: "Playfair Display", serif; }
+body[data-design="truhe"] #modi .taste.aktiv { transform: translateY(3px); box-shadow: 0 1px 0 #9c8a68; }
+body[data-design="truhe"] .gruppe-titel, body[data-design="truhe"] .block-titel { color: #e6b856; font-family: "Playfair Display", serif; }
+
+/* ---------- 22 · 1970er Kurzwellen-Weltempfänger ---------- */
+body[data-design="welt70"] {
+  --bg: #0e0e0e; --bg-muster: none;
+  --platte: #1c1c1c; --platte-muster: linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.2)); --platte-rand: #3a3a3a; --platte-schatten: inset 0 1px 0 rgba(255,255,255,.08);
+  --text: #e9e9e9; --text-schwach: #9e9e9e; --akzent: #ffcc33; --akzent2: #ff5533;
+  --anz-bg: linear-gradient(180deg, #0f1a24, #08121a); --anz-text: #9fe0ff; --anz-glow: 0 0 8px rgba(120,200,255,.6); --anz-rand: #6a6a6a;
+  --taste-bg: linear-gradient(180deg, #f2f2f2, #b8b8b8); --taste-text: #111; --taste-rand: #555; --taste-schatten: 0 3px 0 #333;
+  --taste-aktiv-bg: linear-gradient(180deg, #ffcc33, #d99a00); --taste-aktiv-text: #111;
+  --knopf-bg: radial-gradient(circle at 40% 35%, #555, #111 60%), repeating-conic-gradient(#333 0 3deg, #111 3deg 6deg); --knopf-rand: #000; --knopf-marke: #ffcc33;
+  --schrift-titel: "Inter", sans-serif; --radius: 3px; --taste-radius: 2px; --wf-hoehe: 280px;
+  --spektrum-linie: #9fe0ff; --spektrum-fuell: rgba(120,200,255,.15);
+}
+body[data-design="welt70"] #geraet {
+  grid-template-columns: 1fr 1fr 1fr 1fr var(--seite-breite);
+  grid-template-areas:
+    "rf      rf      ham      ham      morse"
+    "dienste dienste dienste  dienste  morse"
+    "anz     anz     smeter   knopf    morse"
+    "modi    bw      vol      knopf    morse"
+    "sq      agc     rec      tasten   morse"
+    "wf      wf      wf       wf       morse"
+    "jetzt   jetzt   speicher speicher morse";
+}
+body[data-design="welt70"] :is(#g-rundfunk, #g-amateur, #g-dienste) .taste { min-width: 54px; height: 44px; font-size: .8em; border-radius: 2px; display: inline-flex; align-items: flex-end; justify-content: center; }
+body[data-design="welt70"] #anzeige { background-image: repeating-linear-gradient(90deg, transparent 0 24px, rgba(159,224,255,.18) 24px 25px), linear-gradient(180deg, #0f1a24, #08121a); }
+body[data-design="welt70"] .gruppe-titel, body[data-design="welt70"] .block-titel { color: #ffcc33; }
+
+/* ---------- 23 · 1980er Scanner mit LCD ---------- */
+body[data-design="scanner"] {
+  --bg: #4b4e52; --bg-muster: linear-gradient(180deg, #5a5d62, #3c3f43);
+  --platte: #6f7378; --platte-muster: linear-gradient(180deg, #7b7f85, #62666b); --platte-rand: #3a3c40; --platte-schatten: inset 0 1px 0 rgba(255,255,255,.2), 0 4px 10px rgba(0,0,0,.35);
+  --text: #f0f1f2; --text-schwach: #cfd2d6; --akzent: #ff6b2b; --akzent2: #ffe35a;
+  --anz-bg: linear-gradient(180deg, #a9b58e, #8f9c74); --anz-text: #1d2416; --anz-glow: none; --anz-rand: #2b2f28;
+  --taste-bg: linear-gradient(180deg, #4a4d51, #2f3134); --taste-text: #f0f1f2; --taste-rand: #222; --taste-schatten: 0 3px 0 #1a1b1d;
+  --taste-aktiv-bg: linear-gradient(180deg, #ff6b2b, #c9440d); --taste-aktiv-text: #fff;
+  --knopf-bg: radial-gradient(circle at 40% 35%, #555, #222 65%); --knopf-rand: #111; --knopf-marke: #ff6b2b;
+  --schrift-anz: "Share Tech Mono", monospace; --radius: 10px; --taste-radius: 12px; --frequenz-groesse: 66px; --wf-hoehe: 260px;
+  --spektrum-linie: #c9e08f; --spektrum-fuell: rgba(201,224,143,.15);
+}
+body[data-design="scanner"] #geraet {
+  grid-template-columns: 1fr 1fr 320px var(--seite-breite);
+  grid-template-areas:
+    "anz     anz     tasten   morse"
+    "smeter  modi    tasten   morse"
+    "bw      vol     tasten   morse"
+    "sq      agc     knopf    morse"
+    "rec     dienste knopf    morse"
+    "rf      ham     ham      morse"
+    "wf      wf      wf       morse"
+    "jetzt   jetzt   speicher morse";
+}
+body[data-design="scanner"] #tastenfeld .taste { min-height: 54px; font-size: 1.3em; border-radius: 14px; }
+body[data-design="scanner"] #anzeige, body[data-design="scanner"] #smeter-block { box-shadow: inset 3px 3px 8px rgba(0,0,0,.35); }
+body[data-design="scanner"] .frequenz { letter-spacing: .08em; }
+
+/* ---------- 24 · 1990er PC-Software ---------- */
+body[data-design="pc90"] {
+  --bg: #008080; --bg-muster: none;
+  --platte: #c0c0c0; --platte-muster: none; --platte-rand: #808080; --platte-schatten: inset -1px -1px 0 #404040, inset 1px 1px 0 #ffffff, inset -2px -2px 0 #808080, inset 2px 2px 0 #dfdfdf;
+  --text: #000; --text-schwach: #333; --akzent: #000080; --akzent2: #008080;
+  --anz-bg: #000; --anz-text: #00ff00; --anz-glow: none; --anz-rand: #808080;
+  --taste-bg: #c0c0c0; --taste-text: #000; --taste-rand: transparent; --taste-schatten: inset -1px -1px 0 #404040, inset 1px 1px 0 #ffffff, inset -2px -2px 0 #808080, inset 2px 2px 0 #dfdfdf;
+  --taste-aktiv-bg: #a0a0a0; --taste-aktiv-text: #000;
+  --knopf-bg: radial-gradient(circle at 40% 35%, #e0e0e0, #a0a0a0 60%, #707070); --knopf-rand: #404040; --knopf-marke: #000080;
+  --schrift: Tahoma, Verdana, "DejaVu Sans", sans-serif; --schrift-titel: Tahoma, Verdana, sans-serif; --schrift-anz: "Share Tech Mono", monospace;
+  --radius: 0; --taste-radius: 0; --groesse: 13px; --wf-hoehe: 280px;
+  --tooltip-bg: #ffffe1; --tooltip-text: #000; --tooltip-rand: #000;
+}
+body[data-design="pc90"] #geraet {
+  grid-template-columns: 1fr 1fr 1fr var(--seite-breite);
+  grid-template-areas:
+    "anz     anz      smeter   morse"
+    "knopf   tasten   modi     morse"
+    "knopf   tasten   bw       morse"
+    "vol     sq       agc      morse"
+    "rec     dienste  dienste  morse"
+    "rf      rf       ham      morse"
+    "wf      wf       wf       morse"
+    "jetzt   jetzt    speicher morse";
+}
+body[data-design="pc90"] :is(.platte, #knopf-block, #tastenfeld, #modi, #g-bw, #g-vol, #g-sq, #g-agc, #g-rec, #g-rundfunk, #g-amateur, #g-dienste, #jetzt-block, #speicher-block, #anzeige, #smeter-block) { position: relative; padding-top: 28px; border: 0; }
+body[data-design="pc90"] :is(#anzeige, #smeter-block) { background: #000; box-shadow: var(--platte-schatten); border: 3px solid #c0c0c0; }
+body[data-design="pc90"] :is(.platte, #knopf-block, #tastenfeld, #modi, #g-bw, #g-vol, #g-sq, #g-agc, #g-rec, #g-rundfunk, #g-amateur, #g-dienste, #jetzt-block, #speicher-block, #anzeige, #smeter-block)::before {
+  position: absolute; top: 3px; left: 3px; right: 3px; height: 20px; padding: 2px 6px; box-sizing: border-box;
+  background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font: bold 12px Tahoma, Verdana, sans-serif; content: "Fenster";
+}
+body[data-design="pc90"] #anzeige::before { content: "Frequenz.exe"; }
+body[data-design="pc90"] #smeter-block::before { content: "Signalstärke"; }
+body[data-design="pc90"] #knopf-block::before { content: "Abstimmung"; }
+body[data-design="pc90"] #tastenfeld::before { content: "Tastenfeld"; }
+body[data-design="pc90"] #modi::before { content: "Betriebsart"; }
+body[data-design="pc90"] #g-bw::before { content: "Filter"; }
+body[data-design="pc90"] #g-vol::before { content: "Lautstärke"; }
+body[data-design="pc90"] #g-sq::before { content: "Rauschsperre"; }
+body[data-design="pc90"] #g-agc::before { content: "Regelung"; }
+body[data-design="pc90"] #g-rec::before { content: "Aufnahme"; }
+body[data-design="pc90"] #g-rundfunk::before { content: "Rundfunkbänder"; }
+body[data-design="pc90"] #g-amateur::before { content: "Amateurfunk"; }
+body[data-design="pc90"] #g-dienste::before { content: "Dienste"; }
+body[data-design="pc90"] #wf-block::before { content: "Wasserfall - Spektrum"; }
+body[data-design="pc90"] #jetzt-block::before { content: "Was läuft gerade?"; }
+body[data-design="pc90"] #speicher-block::before { content: "Speicher"; }
+body[data-design="pc90"] #morse::before { content: "Morse-Dekoder und Klartext"; }
+body[data-design="pc90"] .gruppe-titel, body[data-design="pc90"] .block-titel { display: none; }
+body[data-design="pc90"] .leiste { background: #c0c0c0; color: #000; }
+body[data-design="pc90"] :is(#front, #anzeige-block, #bedien, #baender, #unten)::before { content: none !important; }
+body[data-design="pc90"] select { background: #fff; color: #000; border: 2px inset #dfdfdf; border-radius: 0; }
+
+/* ---------- 25 · 2000er Skeuomorph ---------- */
+body[data-design="skeuo"] {
+  --bg: #b9bec5; --bg-muster: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 1px, rgba(0,0,0,.03) 1px 2px), linear-gradient(180deg, #d9dde2, #9da3ab);
+  --platte: #3b2a1e; --platte-muster: radial-gradient(circle at 2px 2px, rgba(0,0,0,.15) 1px, transparent 1.5px) 0 0 / 4px 4px, linear-gradient(180deg, #5a4030, #2f2016);
+  --platte-rand: #1c120b; --platte-schatten: inset 0 0 0 4px #3b2a1e, inset 0 0 0 5px rgba(255,230,200,.35), 0 6px 14px rgba(0,0,0,.4);
+  --text: #f4ead9; --text-schwach: #cdb99c; --akzent: #3aa0ff; --akzent2: #ffd23a;
+  --anz-bg: linear-gradient(180deg, #1b2733, #0c131a); --anz-text: #bde4ff; --anz-glow: 0 0 6px rgba(120,200,255,.6); --anz-rand: #8a9097;
+  --taste-bg: linear-gradient(180deg, #4a9ee6 0%, #1f74c4 50%, #0b4f96 51%, #2a6fb5 100%); --taste-text: #fff; --taste-rand: #0d5aa8; --taste-schatten: inset 0 1px 0 rgba(255,255,255,.7), 0 2px 4px rgba(0,0,0,.35);
+  --taste-aktiv-bg: linear-gradient(180deg, #ffe58a 0%, #ffc21a 50%, #e09b00 51%, #ffd85a 100%); --taste-aktiv-text: #4a2e00;
+  --knopf-bg: repeating-conic-gradient(#f5f5f5 0 3deg, #c9c9c9 3deg 6deg); --knopf-rand: #8a8a8a; --knopf-marke: #3aa0ff;
+  --radius: 14px; --taste-radius: 999px; --wf-hoehe: 280px;
+}
+body[data-design="skeuo"] #geraet {
+  grid-template-columns: 1fr 1fr 1fr var(--seite-breite);
+  grid-template-areas:
+    "anz     anz      knopf    morse"
+    "smeter  modi     knopf    morse"
+    "bw      vol      sq       morse"
+    "agc     rec      tasten   morse"
+    "rf      rf       ham      morse"
+    "wf      wf       wf       morse"
+    "dienste jetzt    speicher morse";
+}
+body[data-design="skeuo"] :is(#knopf-block, #modi, #g-bw, #g-vol, #g-sq, #g-agc, #g-rec) { outline: 2px dashed rgba(255,230,200,.35); outline-offset: -8px; }
+body[data-design="skeuo"] .taste { text-shadow: 0 -1px 0 rgba(0,0,0,.45); }
+body[data-design="skeuo"] .taste.aufnahme { color: #fff; --taste-bg: linear-gradient(180deg, #e65a5a 0%, #c62828 50%, #9b1515 51%, #c23b3b 100%); }
+body[data-design="skeuo"] #anzeige, body[data-design="skeuo"] #smeter-block { border: 6px solid #c9ced4; box-shadow: inset 0 2px 8px rgba(0,0,0,.8), 0 1px 0 #fff; }
+body[data-design="skeuo"] .leiste { background: linear-gradient(180deg, #eef0f3, #b5bbc3); color: #1a1a1a; }
+body[data-design="skeuo"] .leiste :is(#empf-belegung, .uhr span, .logo small, #status-text, #status-rechts) { color: #3a3f46; }
+body[data-design="skeuo"] .leiste .uhr b { color: #0b3d7a; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+body[data-design="skeuo"] .leiste .logo-zeichen { color: #1677d2; }
+
+/* ---------- 27 · Smartphone-App ---------- */
+body[data-design="handy"] {
+  --bg: #1d2026; --bg-muster: radial-gradient(circle at 50% 30%, #2c3140, #121418 70%);
+  --platte: #20242c; --platte-muster: none; --platte-rand: transparent; --platte-schatten: none;
+  --text: #f2f4f8; --text-schwach: #8b93a5; --akzent: #4f8cff; --akzent2: #ff6b8b;
+  --anz-bg: transparent; --anz-text: #ffffff; --anz-glow: none; --anz-rand: transparent;
+  --taste-bg: #2c313b; --taste-text: #f2f4f8; --taste-rand: transparent; --taste-schatten: none;
+  --taste-aktiv-bg: #4f8cff; --taste-aktiv-text: #fff;
+  --knopf-bg: radial-gradient(circle at 40% 35%, #3a4150, #20242c 70%); --knopf-rand: #4f8cff; --knopf-marke: #4f8cff;
+  --schrift-anz: "Inter", sans-serif; --radius: 18px; --taste-radius: 12px; --frequenz-groesse: 46px; --wf-hoehe: 240px; --spek-hoehe: 110px;
+}
+body[data-design="handy"] #geraet {
+  max-width: 720px; gap: 8px; padding: 22px 16px; margin: 14px auto;
+  border: 12px solid #050608; border-radius: 46px; background: #15181d; box-shadow: 0 0 0 2px #3a3f48, 0 30px 60px rgba(0,0,0,.6);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "anz      anz" "smeter   knopf" "modi     modi" "bw       vol" "sq       agc" "rec      tasten" "wf       wf"
+    "morse    morse" "rf       rf" "ham      ham" "dienste  dienste" "jetzt    jetzt" "speicher speicher";
+}
+body[data-design="handy"] #anzeige { text-align: center; }
+body[data-design="handy"] #anzeige .anz-zeile1 { justify-content: center; gap: 10px; font-size: .8em; }
+body[data-design="handy"] #smeter-block { flex-direction: row; gap: 8px; }
+body[data-design="handy"] #smeter { max-width: 170px; }
+body[data-design="handy"] #knopf-block { flex-direction: row; }
+body[data-design="handy"] .drehknopf { width: 120px; height: 120px; }
+body[data-design="handy"] #modi .knopfreihe { flex-wrap: nowrap; overflow-x: auto; }
+body[data-design="handy"] #geraet { align-items: start; }
+body[data-design="handy"] #morse { min-height: 0; height: 420px; max-height: 420px; position: static; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-self: start; overflow: hidden; }
+body[data-design="handy"] #morse .morse-text, body[data-design="handy"] #morse .klartext-text { min-height: 60px; }
+body[data-design="handy"] .morse-werte { grid-template-columns: 1fr 1fr 1fr; font-size: .85em; }
+body[data-design="handy"] #jetzt-block .liste, body[data-design="handy"] .speicher { max-height: 260px; overflow-y: auto; }
+body[data-design="handy"] .speicher { grid-template-columns: 1fr; }
+body[data-design="handy"] #jetzt-block .liste .eintrag { grid-template-columns: 70px 1fr; }
+body[data-design="handy"] #jetzt-block .liste .eintrag .z { display: none; }
+
+/* ---------- 26 · 19-Zoll-Rack-Profigerät ---------- */
+body[data-design="rack"] {
+  --bg: #0a0a0b; --bg-muster: linear-gradient(90deg, #26272a 0 18px, transparent 18px calc(100% - 18px), #26272a calc(100% - 18px)), #0a0a0b;
+  --platte: #17181a; --platte-muster: linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.25)); --platte-rand: #2c2d31; --platte-schatten: inset 0 1px 0 rgba(255,255,255,.06);
+  --text: #d6d8dc; --text-schwach: #868a92; --akzent: #43ff87; --akzent2: #ffb340;
+  --anz-bg: #040806; --anz-text: #43ff87; --anz-glow: 0 0 8px rgba(67,255,135,.6); --anz-rand: #1f2a22;
+  --taste-bg: linear-gradient(180deg, #2c2e32, #1a1b1e); --taste-text: #d6d8dc; --taste-rand: #3a3c41;
+  --taste-aktiv-bg: linear-gradient(180deg, #43ff87, #19b552); --taste-aktiv-text: #031007;
+  --knopf-bg: radial-gradient(circle at 40% 35%, #4a4d53, #141517 65%); --knopf-rand: #000; --knopf-marke: #43ff87;
+  --radius: 2px; --taste-radius: 2px; --groesse: 13px; --wf-hoehe: 260px;
+  --spektrum-linie: #43ff87; --spektrum-fuell: rgba(67,255,135,.1);
+}
+body[data-design="rack"] #geraet {
+  gap: 4px;
+  grid-template-columns: 1fr 1fr 1fr var(--seite-breite);
+  grid-template-areas:
+    "anz     anz     smeter   morse"
+    "knopf   tasten  modi     morse"
+    "knopf   tasten  bw       morse"
+    "vol     sq      agc      morse"
+    "rec     dienste dienste  morse"
+    "rf      rf      ham      morse"
+    "wf      wf      wf       morse"
+    "jetzt   jetzt   speicher morse";
+}
+/* Rack-Ohren mit Schrauben */
+body[data-design="rack"] :is(.platte, #knopf-block, #tastenfeld, #modi, #g-bw, #g-vol, #g-sq, #g-agc, #g-rec, #g-rundfunk, #g-amateur, #g-dienste, #jetzt-block, #speicher-block) {
+  border-left: 22px solid #2c2e32; border-right: 22px solid #2c2e32;
+  background-image: radial-gradient(circle, #8a8d93 2.5px, #3c3e43 3.5px, transparent 4px), radial-gradient(circle, #8a8d93 2.5px, #3c3e43 3.5px, transparent 4px),
+                    radial-gradient(circle, #8a8d93 2.5px, #3c3e43 3.5px, transparent 4px), radial-gradient(circle, #8a8d93 2.5px, #3c3e43 3.5px, transparent 4px), var(--platte-muster);
+  background-origin: border-box; background-repeat: no-repeat;
+  background-position: 7px 7px, calc(100% - 7px) 7px, 7px calc(100% - 7px), calc(100% - 7px) calc(100% - 7px), 0 0;
+  background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, auto;
+}
+body[data-design="rack"] .gruppe-titel, body[data-design="rack"] .block-titel { color: #ffb340; font-size: .7em; }

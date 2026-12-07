@@ -1,0 +1,588 @@
+/* =====================================================================
+   Weltempfänger – Oberfläche
+   Grundlayout + 10 Designs (body[data-design="…"]), alle Farben als Variablen
+   ===================================================================== */
+
+:root {
+  --bg: #0d0f12;
+  --bg-muster: none;
+  --platte: #1b1e23;
+  --platte-muster: linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.15));
+  --platte-rand: #2c3038;
+  --platte-schatten: 0 2px 0 rgba(255,255,255,.04) inset, 0 6px 18px rgba(0,0,0,.45);
+  --text: #d8dde6;
+  --text-schwach: #8a93a3;
+  --akzent: #20d0a0;
+  --akzent2: #ffb020;
+  --warn: #ff5050;
+  --anz-bg: #06110e;
+  --anz-text: #3dffc0;
+  --anz-glow: 0 0 8px rgba(61,255,192,.55);
+  --anz-rand: #0f2a22;
+  --taste-bg: linear-gradient(180deg, #3a3f48, #24282e);
+  --taste-text: #e8ecf2;
+  --taste-rand: #4a505a;
+  --taste-aktiv-bg: linear-gradient(180deg, #1f8f70, #13664f);
+  --taste-aktiv-text: #fff;
+  --taste-schatten: 0 1px 0 rgba(255,255,255,.12) inset, 0 2px 3px rgba(0,0,0,.5);
+  --knopf-bg: radial-gradient(circle at 35% 30%, #5b616c, #22262c 60%, #101215);
+  --knopf-rand: #050607;
+  --knopf-marke: #20d0a0;
+  --regler-spur: #0b0d10;
+  --regler-griff: #c9ced6;
+  --schrift: "Inter", "Segoe UI", system-ui, sans-serif;
+  --schrift-anz: "Share Tech Mono", "DejaVu Sans Mono", monospace;
+  --schrift-titel: "Inter", system-ui, sans-serif;
+  --radius: 8px;
+  --taste-radius: 5px;
+  --groesse: 14px;
+  --frequenz-groesse: 64px;
+  --wf-rand: #000;
+  --spektrum-linie: #7fffd4;
+  --spektrum-fuell: rgba(32,208,160,.18);
+  --durchlass: rgba(255,255,255,.16);
+  --durchlass-rand: rgba(255,255,255,.75);
+  --abstimm-linie: #ff4040;
+  --skala-text: #b9c2cf;
+  --skala-bg: #111418;
+  --label-bg: rgba(0,0,0,.65);
+  --label-text: #ffe08a;
+  --tooltip-bg: #fffbe6;
+  --tooltip-text: #222;
+  --tooltip-rand: #c9a227;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  background-image: var(--bg-muster);
+  color: var(--text);
+  font-family: var(--schrift);
+  font-size: var(--groesse);
+  display: flex; flex-direction: column; min-height: 100vh;
+}
+button, select, input { font-family: inherit; font-size: inherit; color: inherit; }
+.versteckt { display: none !important; }
+.mono { font-family: var(--schrift-anz); }
+
+/* ---------------- Leisten ---------------- */
+.leiste {
+  display: flex; align-items: center; gap: 18px; padding: 8px 18px;
+  background: var(--platte); background-image: var(--platte-muster);
+  border-bottom: 1px solid var(--platte-rand);
+}
+#status { border-top: 1px solid var(--platte-rand); border-bottom: 0; justify-content: space-between; font-size: .92em; color: var(--text-2); }
+#status.fehler #status-text { color: var(--warn); font-weight: 600; }
+.logo { font-family: var(--schrift-titel); font-weight: 800; letter-spacing: .18em; font-size: 1.15em; white-space: nowrap; }
+.logo small { font-weight: 400; letter-spacing: .05em; color: var(--text-2); font-size: .7em; }
+.logo-zeichen { color: var(--akzent); }
+#empf-info { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; cursor: pointer; }
+#empf-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 40px; flex: 0 1 auto; }
+#empf-belegung { color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1000 auto; min-width: 0; }
+.uhren, .kopf-knoepfe, .logo { flex: none; }
+.led { width: 12px; height: 12px; border-radius: 50%; flex: none; background: #444; box-shadow: 0 0 0 2px rgba(0,0,0,.4) inset; }
+.led.an { background: #2f6; box-shadow: 0 0 8px #2f6; }
+.led.warte { background: #fc3; box-shadow: 0 0 8px #fc3; animation: blink 1s infinite; }
+.led.fehler { background: #f33; box-shadow: 0 0 8px #f33; }
+@keyframes blink { 50% { opacity: .3; } }
+.uhren { display: flex; gap: 14px; }
+.uhr { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.uhr span { font-size: .7em; color: var(--text-2); text-transform: uppercase; letter-spacing: .1em; }
+.uhr b { font-family: var(--schrift-anz); font-size: 1.25em; color: var(--anz-text); text-shadow: var(--anz-glow); }
+.kopf-knoepfe { display: flex; gap: 8px; align-items: center; }
+#design-wahl { background: var(--taste-bg); color: var(--taste-text); border: 1px solid var(--platte-rand); border-radius: var(--taste-radius); padding: 6px; max-width: 260px; }
+
+/* ---------------- Gerät ---------------- */
+#geraet {
+  flex: 1; width: 100%; max-width: 1920px; margin: 0 auto; padding: 12px 14px;
+  display: grid; gap: 10px; align-items: start;
+  grid-template-columns: minmax(0, 1fr) var(--seite-breite);
+  grid-template-areas: "front morse" "bedien morse" "baender morse" "wf morse" "unten morse";
+}
+#front { grid-area: front; } #bedien { grid-area: bedien; } #baender { grid-area: baender; }
+#wf-block { grid-area: wf; } #unten { grid-area: unten; } #morse { grid-area: morse; }
+#geraet > * { min-width: 0; }
+
+/* ---------------- Freie Anordnung (Designs 11–30) ----------------
+   Die Sammelbereiche lösen sich auf (display: contents). Jedes Bedienelement wird dann
+   ein eigenes Feld im Raster von #geraet und kann je Design frei platziert werden. */
+body.frei #front, body.frei #anzeige-block, body.frei #bedien, body.frei #baender, body.frei #unten { display: contents; }
+body.frei #anzeige { grid-area: anz; } body.frei #smeter-block { grid-area: smeter; } body.frei #knopf-block { grid-area: knopf; }
+body.frei #tastenfeld { grid-area: tasten; } body.frei #modi { grid-area: modi; } body.frei #g-bw { grid-area: bw; }
+body.frei #g-vol { grid-area: vol; } body.frei #g-sq { grid-area: sq; } body.frei #g-agc { grid-area: agc; } body.frei #g-rec { grid-area: rec; }
+body.frei #g-rundfunk { grid-area: rf; } body.frei #g-amateur { grid-area: ham; } body.frei #g-dienste { grid-area: dienste; }
+body.frei #jetzt-block { grid-area: jetzt; } body.frei #speicher-block { grid-area: speicher; }
+body.frei :is(#knopf-block, #tastenfeld, #modi, #g-bw, #g-vol, #g-sq, #g-agc, #g-rec, #g-rundfunk, #g-amateur, #g-dienste, #jetzt-block, #speicher-block) {
+  background: var(--platte); background-image: var(--platte-muster); border: 1px solid var(--platte-rand);
+  border-radius: var(--radius); box-shadow: var(--platte-schatten); padding: 10px 12px; min-width: 0;
+}
+body.frei #geraet { align-items: stretch; }
+body.frei .gruppe.regler input[type=range] { width: 100%; }
+body.frei #anzeige, body.frei #smeter-block { min-width: 0; }
+
+/* ---------------- Morse-Leiste ---------------- */
+body { --seite-breite: 540px; }
+body.ohne-klartext { --seite-breite: 270px; }
+#morse { align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-height: 360px; max-height: calc(100vh - 110px); position: sticky; top: 10px; }
+body.ohne-klartext #morse { grid-template-columns: minmax(0, 1fr); }
+body.ohne-klartext #klartext-spalte .klartext-text, body.ohne-klartext #klartext-spalte .block-titel { display: none; }
+body.ohne-klartext #klartext-spalte { grid-row: 2; }
+.seite-spalte { display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; }
+.klartext-text { flex: 1; min-height: 120px; overflow-y: auto; background: var(--anz-bg); border: 1px solid var(--anz-rand); border-radius: 10px; padding: 8px; font-size: .92em; line-height: 1.3; }
+.klartext-text .kt-kopf { display: block; font-size: .78em; color: var(--text-2); margin-top: 8px; border-top: 1px dashed var(--platte-rand); padding-top: 4px; font-family: var(--schrift-anz); }
+.klartext-text .kt-kopf:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+.klartext-text .kt { padding: 2px 0; color: var(--text); }
+.klartext-text .kt b { font-family: var(--schrift-anz); color: var(--anz-text); margin-right: 6px; text-shadow: var(--anz-glow); }
+.klartext-text .kt small { color: var(--text-2); }
+.klartext-text .kt-ruf { color: var(--akzent2); }
+.klartext-text .kt-ruf b { color: var(--akzent2); }
+.klartext-text .kt-stoer { opacity: .45; font-size: .85em; }
+.klartext-text .kt-unbekannt { font-style: italic; opacity: .8; }
+.klartext-text .leer { color: var(--text-2); font-size: .9em; }
+.morse-kopf { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.morse-werte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.morse-werte div { background: var(--anz-bg); border: 1px solid var(--anz-rand); border-radius: min(var(--taste-radius), 10px); padding: 4px 2px; }
+.morse-werte b { display: block; font-family: var(--schrift-anz); color: var(--anz-text); text-shadow: var(--anz-glow); font-size: 1.35em; }
+.morse-werte small { color: var(--text-2); font-size: .75em; }
+.morse-text { flex: 1; min-height: 120px; overflow-y: auto; background: var(--anz-bg); border: 1px solid var(--anz-rand); border-radius: var(--taste-radius);
+  padding: 8px; font-family: var(--schrift-anz); color: var(--anz-text); font-size: 1.2em; line-height: 1.35; word-break: break-all; white-space: pre-wrap; border-radius: 10px; }
+.morse-text .m-kopf { display: block; font-size: .7em; color: var(--text-2); margin-top: 8px; border-top: 1px dashed var(--platte-rand); padding-top: 4px; text-shadow: none; }
+.morse-text .m-kopf:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+.morse-text .m-neu { animation: morse-neu .8s ease-out; }
+.morse-text .leer { color: var(--text-2); font-family: var(--schrift); font-size: .85em; }
+@keyframes morse-neu { from { background: var(--akzent); color: #000; } }
+.morse-knoepfe { justify-content: space-between; }
+.platte {
+  background: var(--platte); background-image: var(--platte-muster);
+  border: 1px solid var(--platte-rand); border-radius: var(--radius);
+  box-shadow: var(--platte-schatten); padding: 12px 14px;
+}
+#front { display: grid; grid-template-columns: 1fr 230px 250px; gap: 16px; align-items: stretch; }
+#anzeige-block { display: grid; grid-template-columns: 1fr 310px; gap: 12px; }
+.anzeige {
+  background: var(--anz-bg); border: 2px solid var(--anz-rand); border-radius: calc(var(--radius) - 2px);
+  padding: 10px 18px; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: inset 0 0 25px rgba(0,0,0,.7); color: var(--anz-text); font-family: var(--schrift-anz); min-width: 0;
+}
+.anz-zeile1 { display: flex; gap: 22px; flex-wrap: wrap; }
+.anz-klein { font-size: 1.05em; opacity: .85; text-shadow: var(--anz-glow); letter-spacing: .05em; }
+#anz-band { min-width: 6em; }
+.frequenz { font-size: var(--frequenz-groesse); line-height: 1.1; letter-spacing: .02em; text-shadow: var(--anz-glow); white-space: nowrap; user-select: none; padding: 4px 0; }
+.frequenz .ziffer { display: inline-block; cursor: ns-resize; padding: 0 1px; border-radius: 3px; }
+.frequenz .ziffer:hover { background: rgba(255,255,255,.08); }
+.frequenz .ziffer.fuehrend { opacity: .18; }
+.frequenz .trenn { opacity: .8; }
+.frequenz .einheit { font-size: .38em; margin-left: .4em; opacity: .8; }
+.anz-sender { font-size: 1.05em; text-shadow: var(--anz-glow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+#smeter-block { background: var(--anz-bg); border: 2px solid var(--anz-rand); border-radius: calc(var(--radius) - 2px); padding: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: inset 0 0 25px rgba(0,0,0,.7); }
+#smeter { width: 100%; max-width: 300px; height: auto; }
+.smeter-text { font-family: var(--schrift-anz); color: var(--anz-text); text-shadow: var(--anz-glow); font-size: 1.05em; }
+
+#knopf-block { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.drehknopf {
+  width: 170px; height: 170px; border-radius: 50%; position: relative; cursor: grab; outline: none;
+  background: var(--knopf-bg); border: 3px solid var(--knopf-rand);
+  box-shadow: 0 8px 18px rgba(0,0,0,.6), inset 0 2px 3px rgba(255,255,255,.15);
+}
+.drehknopf:focus-visible { box-shadow: 0 0 0 3px var(--akzent), 0 8px 18px rgba(0,0,0,.6); }
+.drehknopf:active { cursor: grabbing; }
+.knopf-griff { position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.05) 0 3deg, rgba(0,0,0,.08) 3deg 6deg); }
+.knopf-marke { position: absolute; left: 50%; top: 10px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--knopf-marke); box-shadow: 0 0 6px var(--knopf-marke); }
+.schritt-wahl { display: flex; gap: 8px; align-items: center; }
+.schritt-wahl label { color: var(--text-2); }
+select { background: var(--anz-bg); color: var(--text); border: 1px solid var(--platte-rand); border-radius: var(--taste-radius); padding: 4px 6px; }
+
+.tastenfeld { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-content: center; }
+.eingabe { grid-column: 1 / -1; background: var(--anz-bg); color: var(--anz-text); font-family: var(--schrift-anz); font-size: 1.5em; text-align: right; padding: 4px 10px; border-radius: var(--taste-radius); border: 1px solid var(--anz-rand); text-shadow: var(--anz-glow); min-height: 1.6em; }
+.tastenfeld .t-einheit { grid-column: span 1; }
+.tastenfeld .t-einheit[data-einheit="khz"] { grid-column: 1 / 3; }
+
+/* ---------------- Tasten ---------------- */
+.taste {
+  background: var(--taste-bg); color: var(--taste-text); border: 1px solid var(--taste-rand);
+  border-radius: var(--taste-radius); box-shadow: var(--taste-schatten); padding: 7px 12px; cursor: pointer;
+  font-weight: 600; letter-spacing: .03em; white-space: nowrap; transition: filter .1s, transform .05s;
+}
+.taste:hover { filter: brightness(1.15); }
+.taste:active { transform: translateY(1px); filter: brightness(.95); }
+.taste.aktiv { background: var(--taste-aktiv-bg); color: var(--taste-aktiv-text); border-color: transparent; }
+.taste.klein { padding: 4px 9px; }
+.taste.aufnahme { color: var(--warn); }
+.taste.aufnahme.laeuft { background: var(--warn); color: #fff; animation: blink 1s infinite; }
+.knopfreihe { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.zeile { display: flex; gap: 8px; align-items: center; }
+
+#bedien { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: flex-start; }
+#baender { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.gruppe-titel, .block-titel { font-size: .78em; text-transform: uppercase; letter-spacing: .12em; color: var(--text-2); margin-bottom: 6px; font-family: var(--schrift-titel); }
+.gruppe-titel b { color: var(--anz-text); font-family: var(--schrift-anz); letter-spacing: 0; text-transform: none; font-size: 1.15em; margin-left: 4px; }
+.gruppe.regler input[type=range] { width: 170px; }
+#baender .taste { min-width: 46px; padding: 6px 8px; }
+
+input[type=range] { accent-color: var(--akzent); cursor: pointer; }
+.schalter { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+.schalter input { accent-color: var(--akzent); width: 16px; height: 16px; }
+
+/* ---------------- Aktiver Zustand: Leuchtrahmen in der Akzentfarbe des Designs ---------------- */
+body { --leucht: var(--akzent); --text-2: color-mix(in srgb, var(--text-schwach) 55%, var(--text)); }
+.taste.leuchtet, .taste.modus.aktiv, .sp.leuchtet {
+  outline: 2px solid var(--leucht); outline-offset: 1px;
+  box-shadow: 0 0 10px var(--leucht), 0 0 22px color-mix(in srgb, var(--leucht) 55%, transparent), var(--taste-schatten);
+}
+.sp.leuchtet { border-color: var(--leucht); }
+.zuletzt { box-shadow: 0 0 0 2px color-mix(in srgb, var(--leucht) 70%, transparent), 0 0 18px color-mix(in srgb, var(--leucht) 45%, transparent) !important; border-radius: var(--radius); }
+
+/* ---------------- Wasserfall ---------------- */
+#wf-block { padding: 8px 10px 10px; }
+.wf-leiste { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.mini { display: inline-flex; gap: 5px; align-items: center; color: var(--text-2); font-size: .9em; }
+.mini input[type=range] { width: 100px; }
+#wf-bereich { color: var(--text-2); margin-left: 8px; }
+#wf-flaeche { position: relative; background: var(--wf-rand); border-radius: 4px; overflow: hidden; cursor: crosshair; user-select: none; }
+#wf-flaeche canvas { display: block; width: 100%; }
+#wf-skala { height: 26px; }
+#spektrum { height: var(--spek-hoehe, 150px); }
+#wasserfall { height: var(--wf-hoehe, 300px); }
+.wf-hinweis { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px; color: #ddd; background: rgba(0,0,0,.55); font-size: 1.1em; }
+
+/* ---------------- Unten ---------------- */
+#unten { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+.tabs { display: flex; gap: 4px; margin-bottom: 6px; }
+.tab { background: transparent; border: 1px solid var(--platte-rand); color: var(--text-2); padding: 4px 10px; border-radius: var(--taste-radius); cursor: pointer; }
+.tab.aktiv { color: var(--text); border-color: var(--akzent); box-shadow: inset 0 -2px 0 var(--akzent); }
+.liste { max-height: 230px; overflow-y: auto; font-size: .95em; }
+.liste .eintrag { display: grid; grid-template-columns: 78px 92px 1fr; gap: 8px; padding: 5px 6px; border-bottom: 1px solid var(--platte-rand); cursor: pointer; align-items: baseline; }
+.liste .eintrag:hover { background: rgba(255,255,255,.06); }
+.liste .eintrag .f { font-family: var(--schrift-anz); color: var(--anz-text); }
+.liste .eintrag .z { font-family: var(--schrift-anz); color: var(--text-2); font-size: .9em; }
+.liste .eintrag small { color: var(--text-2); }
+.liste .leer { color: var(--text-2); padding: 10px; }
+.speicher { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sp { display: flex; align-items: stretch; border: 1px solid var(--platte-rand); border-radius: var(--taste-radius); overflow: hidden; }
+.sp .sp-haupt { flex: 1; text-align: left; background: var(--taste-bg); color: var(--taste-text); border: 0; padding: 5px 8px; cursor: pointer; min-width: 0; }
+.sp .sp-haupt b { font-family: var(--schrift-anz); color: var(--akzent); margin-right: 6px; }
+.sp .sp-haupt span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp .sp-haupt small { color: var(--text-2); font-family: var(--schrift-anz); }
+.sp .sp-klein { background: transparent; border: 0; border-left: 1px solid var(--platte-rand); color: var(--text-2); cursor: pointer; padding: 0 7px; }
+.sp .sp-klein:hover { color: var(--text); }
+
+/* ---------------- Dialoge ---------------- */
+.dialog { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.dialog-kasten { background: var(--platte); background-image: var(--platte-muster); border: 1px solid var(--platte-rand); border-radius: var(--radius); box-shadow: 0 20px 60px rgba(0,0,0,.6); display: flex; flex-direction: column; max-height: 94vh; }
+.dialog-kasten.gross { width: min(1500px, 96vw); height: 92vh; }
+.dialog-kasten.klein { width: 440px; }
+.dialog-kopf { display: flex; align-items: center; gap: 20px; padding: 10px 14px; border-bottom: 1px solid var(--platte-rand); }
+.dialog-kopf h2 { margin: 0; font-size: 1.2em; font-family: var(--schrift-titel); }
+.dialog-kopf .tabs { margin: 0; }
+.dialog-kopf .schliessen { margin-left: auto; }
+.etab { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 10px 14px; }
+.filter { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 8px; }
+.filter input[type=search] { min-width: 300px; padding: 6px 10px; background: var(--anz-bg); border: 1px solid var(--platte-rand); border-radius: var(--taste-radius); }
+.empf-geteilt { flex: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 10px; min-height: 0; }
+#karte { border-radius: 6px; min-height: 300px; border: 1px solid var(--platte-rand); }
+.empf-tabelle-rahmen { overflow-y: auto; border: 1px solid var(--platte-rand); border-radius: 6px; }
+#empf-tabelle { width: 100%; border-collapse: collapse; font-size: .92em; }
+#empf-tabelle th { position: sticky; top: 0; background: var(--platte); text-align: left; padding: 6px; border-bottom: 1px solid var(--platte-rand); cursor: pointer; white-space: nowrap; }
+#empf-tabelle td { padding: 5px 6px; border-bottom: 1px solid var(--platte-rand); vertical-align: top; }
+#empf-tabelle tr:hover td { background: rgba(255,255,255,.05); }
+#empf-tabelle tr.aktuell td { background: rgba(32,208,160,.12); }
+#empf-tabelle .fav { cursor: pointer; font-size: 1.2em; color: var(--text-2); }
+#empf-tabelle .fav.an { color: var(--akzent2); }
+#empf-tabelle small { color: var(--text-2); display: block; }
+.voll { color: var(--warn); }
+.hinweis { color: var(--text-2); }
+.formular { display: flex; flex-direction: column; gap: 10px; padding: 10px 14px; max-width: 460px; }
+.formular label { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.formular input[type=text] { flex: 1; max-width: 260px; padding: 6px 8px; background: var(--anz-bg); border: 1px solid var(--platte-rand); border-radius: var(--taste-radius); }
+#link-liste .eintrag { grid-template-columns: 1fr 230px; }
+#anleitung-rahmen { flex: 1; width: 100%; border: 0; background: #fff; border-radius: 0 0 var(--radius) var(--radius); }
+.leaflet-popup-content { color: #222; font-family: var(--schrift); }
+.leaflet-popup-content button { margin-top: 6px; padding: 4px 10px; cursor: pointer; }
+
+/* ---------------- Tooltip ---------------- */
+.tooltip {
+  position: fixed; z-index: 2000; max-width: 380px; pointer-events: none;
+  background: var(--tooltip-bg); color: var(--tooltip-text); border: 1px solid var(--tooltip-rand);
+  border-radius: 6px; padding: 9px 12px; box-shadow: 0 8px 24px rgba(0,0,0,.4); font-size: 13.5px; line-height: 1.4;
+  font-family: "Inter", system-ui, sans-serif;
+}
+.tooltip b { display: block; margin-bottom: 4px; font-size: 1.05em; }
+.tooltip .tt-zeile { margin-top: 3px; }
+.tooltip .tt-aktion { font-weight: 600; }
+
+/* ---------------- kleinere Bildschirme ---------------- */
+@media (max-width: 1250px) {
+  #front { grid-template-columns: 1fr 200px; }
+  #tastenfeld { grid-column: 1 / -1; grid-template-columns: repeat(7, 1fr); }
+  .eingabe { grid-column: 1 / -1; }
+  .tastenfeld .t-einheit[data-einheit="khz"] { grid-column: auto; }
+  #anzeige-block { grid-template-columns: 1fr; }
+  #unten { grid-template-columns: 1fr; }
+  #geraet { grid-template-columns: minmax(0,1fr) !important; grid-template-areas: "front" "bedien" "baender" "wf" "morse" "unten" !important; }
+  #morse { position: static; max-height: 420px; }
+  .empf-geteilt { grid-template-columns: 1fr; grid-template-rows: 300px 1fr; }
+  :root { --frequenz-groesse: 48px; }
+}
+@media (max-width: 760px) {
+  #front { grid-template-columns: 1fr; }
+  .uhren, .logo small { display: none; }
+  .leiste { flex-wrap: wrap; }
+}
+
+/* =====================================================================
+   DESIGNS
+   ===================================================================== */
+
+/* 1 · Profi (Standardwerte oben) */
+body[data-design="profi"] { }
+
+/* 2 · Klassischer Röhren-Weltempfänger */
+body[data-design="roehre"] {
+  --bg: #2a1a10;
+  --bg-muster: radial-gradient(ellipse at top, #3d2616, #1a0f08 70%);
+  --platte: #6b3e1f;
+  --platte-muster: repeating-linear-gradient(92deg, rgba(0,0,0,.10) 0 2px, rgba(255,255,255,.03) 2px 7px, rgba(0,0,0,.06) 7px 11px), linear-gradient(180deg, #8a5329, #5a3218);
+  --platte-rand: #3b200e;
+  --platte-schatten: inset 0 1px 0 rgba(255,220,170,.25), 0 6px 16px rgba(0,0,0,.6);
+  --text: #f6e7c8; --text-schwach: #d8b98a;
+  --akzent: #ffb347; --akzent2: #ffd27a;
+  --anz-bg: radial-gradient(ellipse at center, #fff4d6, #e9d3a4); --anz-text: #4a2a10; --anz-glow: 0 0 1px rgba(80,40,0,.3); --anz-rand: #b58a4a;
+  --taste-bg: linear-gradient(180deg, #f3e3c3, #cdb48a); --taste-text: #3a220f; --taste-rand: #8c6a3c;
+  --taste-aktiv-bg: linear-gradient(180deg, #ffcf70, #e39b2c); --taste-aktiv-text: #2a1505;
+  --knopf-bg: radial-gradient(circle at 35% 30%, #c69a63, #6e4320 60%, #3a210d); --knopf-rand: #2a1608; --knopf-marke: #fff0c8;
+  --schrift-titel: "Playfair Display", Georgia, serif; --schrift-anz: "Playfair Display", Georgia, serif;
+  --radius: 18px; --taste-radius: 14px;
+  --spektrum-linie: #ffcf70; --spektrum-fuell: rgba(255,170,60,.22); --skala-bg: #2a170a; --skala-text: #ffd9a0; --label-text: #fff0c8;
+}
+body[data-design="roehre"] .anzeige, body[data-design="roehre"] #smeter-block { box-shadow: inset 0 0 30px rgba(255,170,60,.35), 0 0 18px rgba(255,170,60,.25); }
+body[data-design="roehre"] .frequenz { font-weight: 700; }
+body[data-design="roehre"] select, body[data-design="roehre"] .filter input[type=search], body[data-design="roehre"] .formular input[type=text] { background: #f3e3c3; color: #3a220f; }
+body[data-design="roehre"] .gruppe-titel b, body[data-design="roehre"] .liste .eintrag .f, body[data-design="roehre"] .uhr b { color: #ffd27a; text-shadow: none; }
+
+/* 3 · Militär / Marine */
+body[data-design="marine"] {
+  --bg: #1d2118; --bg-muster: repeating-linear-gradient(45deg, rgba(255,255,255,.015) 0 6px, transparent 6px 12px);
+  --platte: #4a5240; --platte-muster: linear-gradient(180deg, #59624c, #3e4536);
+  --platte-rand: #2a2f22; --platte-schatten: inset 0 0 0 2px rgba(0,0,0,.25), 0 4px 0 #20241a;
+  --text: #e9ecd8; --text-schwach: #b8bd9f;
+  --akzent: #ff8c1a; --akzent2: #ffc04d; --warn: #ff4d2e;
+  --anz-bg: #120f08; --anz-text: #ff9a2e; --anz-glow: 0 0 9px rgba(255,140,30,.7); --anz-rand: #2a2210;
+  --taste-bg: linear-gradient(180deg, #2c3125, #1b1f16); --taste-text: #f0efe0; --taste-rand: #11140d;
+  --taste-aktiv-bg: linear-gradient(180deg, #ff8c1a, #c15f00); --taste-aktiv-text: #120a00;
+  --knopf-bg: radial-gradient(circle at 35% 30%, #4d4d48, #1c1c19 65%); --knopf-rand: #000; --knopf-marke: #ff8c1a;
+  --schrift-titel: "Black Ops One", Impact, sans-serif; --schrift-anz: "Share Tech Mono", monospace;
+  --radius: 2px; --taste-radius: 2px;
+  --spektrum-linie: #ffa040; --spektrum-fuell: rgba(255,140,30,.18); --label-text: #ffc04d;
+}
+body[data-design="marine"] .platte { border-width: 3px; }
+body[data-design="marine"] .platte::before { content: none; }
+body[data-design="marine"] .gruppe-titel, body[data-design="marine"] .block-titel { font-family: "Black Ops One", Impact, sans-serif; letter-spacing: .15em; color: #d9dcbf; }
+body[data-design="marine"] .taste { text-transform: uppercase; }
+
+/* 4 · Retro 70er Hi-Fi */
+body[data-design="hifi70"] {
+  --bg: #1a1a1a; --bg-muster: linear-gradient(180deg, #262626, #111);
+  --platte: #c9ccd1;
+  --platte-muster: repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 1px, rgba(0,0,0,.03) 1px 3px), linear-gradient(180deg, #e4e6ea, #a9adb3);
+  --platte-rand: #8a8e95; --platte-schatten: inset 0 1px 0 #fff, 0 6px 14px rgba(0,0,0,.6);
+  --text: #15181c; --text-schwach: #4a4f57;
+  --akzent: #1a7cff; --akzent2: #ff8a00;
+  --anz-bg: linear-gradient(180deg, #021226, #000a18); --anz-text: #7fd0ff; --anz-glow: 0 0 10px rgba(80,180,255,.8); --anz-rand: #22252a;
+  --taste-bg: linear-gradient(180deg, #2a2c30, #0d0e10); --taste-text: #e8e8e8; --taste-rand: #000;
+  --taste-aktiv-bg: linear-gradient(180deg, #2d8cff, #0a4fb0); --taste-aktiv-text: #fff;
+  --knopf-bg: radial-gradient(circle at 35% 30%, #f3f4f6, #b9bcc2 45%, #7d8189 70%, #4a4d52); --knopf-rand: #3a3c40; --knopf-marke: #111;
+  --schrift-titel: "Orbitron", sans-serif;
+  --radius: 4px; --taste-radius: 3px;
+  --spektrum-linie: #8fd8ff; --spektrum-fuell: rgba(80,180,255,.2);
+}
+body[data-design="hifi70"] .logo, body[data-design="hifi70"] .gruppe-titel, body[data-design="hifi70"] .block-titel { color: #15181c; }
+body[data-design="hifi70"] .gruppe-titel b { color: #0a4fb0; text-shadow: none; }
+body[data-design="hifi70"] .uhr b { color: #0a4fb0; text-shadow: none; }
+body[data-design="hifi70"] .liste .eintrag .f { color: #0a4fb0; }
+body[data-design="hifi70"] select, body[data-design="hifi70"] .filter input[type=search], body[data-design="hifi70"] .formular input[type=text] { background: #f3f4f6; color: #111; }
+body[data-design="hifi70"] .tab.aktiv { color: #111; }
+
+/* 5 · Glas / Dark Modern */
+body[data-design="glas"] {
+  --bg: #090a1a; --bg-muster: radial-gradient(circle at 15% 10%, rgba(120,60,255,.35), transparent 40%), radial-gradient(circle at 85% 90%, rgba(0,200,255,.28), transparent 45%), linear-gradient(160deg, #0b0c22, #06070f);
+  --platte: rgba(255,255,255,.06); --platte-muster: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+  --platte-rand: rgba(255,255,255,.14); --platte-schatten: 0 8px 32px rgba(0,0,0,.35);
+  --text: #eef0ff; --text-schwach: #9aa0c8;
+  --akzent: #3ee8ff; --akzent2: #c77dff;
+  --anz-bg: rgba(0,0,0,.35); --anz-text: #e9f7ff; --anz-glow: 0 0 12px rgba(62,232,255,.7); --anz-rand: rgba(62,232,255,.35);
+  --taste-bg: rgba(255,255,255,.08); --taste-text: #eef0ff; --taste-rand: rgba(255,255,255,.18); --taste-schatten: none;
+  --taste-aktiv-bg: linear-gradient(135deg, #7b2ff7, #00c6ff); --taste-aktiv-text: #fff;
+  --knopf-bg: conic-gradient(from 210deg, #7b2ff7, #00c6ff, #7b2ff7); --knopf-rand: rgba(255,255,255,.25); --knopf-marke: #fff;
+  --radius: 16px; --taste-radius: 10px;
+  --spektrum-linie: #3ee8ff; --spektrum-fuell: rgba(123,47,247,.25); --skala-bg: rgba(0,0,0,.4);
+}
+body[data-design="glas"] .platte, body[data-design="glas"] .leiste, body[data-design="glas"] .dialog-kasten { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+body[data-design="glas"] .dialog-kasten { background: rgba(20,20,45,.92); }
+body[data-design="glas"] .knopf-griff { inset: 14px; background: radial-gradient(circle at 35% 30%, #2a2c50, #0c0d20); }
+
+/* 6 · Labor-Messgerät */
+body[data-design="labor"] {
+  --bg: #b9bdc2; --bg-muster: linear-gradient(180deg, #c9ccd0, #a9adb2);
+  --platte: #e7e9ec; --platte-muster: linear-gradient(180deg, #f2f3f5, #dcdfe3);
+  --platte-rand: #9aa0a8; --platte-schatten: inset 0 1px 0 #fff, 0 2px 6px rgba(0,0,0,.25);
+  --text: #1e2530; --text-schwach: #5b6472;
+  --akzent: #0060c0; --akzent2: #d06000;
+  --anz-bg: #c8d4b8; --anz-text: #1c2814; --anz-glow: none; --anz-rand: #6e7a62;
+  --taste-bg: linear-gradient(180deg, #fafbfc, #d9dde2); --taste-text: #1e2530; --taste-rand: #8d939b;
+  --taste-aktiv-bg: linear-gradient(180deg, #2f7fd6, #0b57a8); --taste-aktiv-text: #fff;
+  --knopf-bg: radial-gradient(circle at 35% 30%, #5d6570, #2a3038 60%, #15191e); --knopf-rand: #111; --knopf-marke: #fff;
+  --schrift-anz: "IBM Plex Mono", monospace; --schrift-titel: "IBM Plex Mono", monospace;
+  --radius: 3px; --taste-radius: 3px;
+  --wf-rand: #0b1530; --spektrum-linie: #ffe14d; --spektrum-fuell: rgba(255,225,77,.15); --skala-bg: #0b1530; --skala-text: #cfe3ff;
+}
+body[data-design="labor"] .anzeige, body[data-design="labor"] #smeter-block, body[data-design="labor"] .eingabe { box-shadow: inset 2px 2px 6px rgba(0,0,0,.35); }
+body[data-design="labor"] .uhr b, body[data-design="labor"] .gruppe-titel b, body[data-design="labor"] .liste .eintrag .f { color: #0b57a8; }
+body[data-design="labor"] select, body[data-design="labor"] .filter input[type=search], body[data-design="labor"] .formular input[type=text] { background: #fff; color: #111; }
+
+/* 7 · Amber-Display */
+body[data-design="amber"] {
+  --bg: #050300; --bg-muster: repeating-linear-gradient(0deg, rgba(255,150,0,.03) 0 1px, transparent 1px 3px);
+  --platte: #0c0801; --platte-muster: none; --platte-rand: #5a3600; --platte-schatten: 0 0 12px rgba(255,140,0,.12);
+  --text: #ffb000; --text-schwach: #b97a00;
+  --akzent: #ffb000; --akzent2: #ffd060; --warn: #ff5a1f;
+  --anz-bg: #000; --anz-text: #ffb000; --anz-glow: 0 0 10px rgba(255,176,0,.8); --anz-rand: #5a3600;
+  --taste-bg: #000; --taste-text: #ffb000; --taste-rand: #ffb000; --taste-schatten: none;
+  --taste-aktiv-bg: #ffb000; --taste-aktiv-text: #000;
+  --knopf-bg: radial-gradient(circle, #000 55%, #2a1a00); --knopf-rand: #ffb000; --knopf-marke: #ffb000;
+  --schrift: "VT323", monospace; --schrift-anz: "VT323", monospace; --schrift-titel: "VT323", monospace;
+  --groesse: 18px; --frequenz-groesse: 84px; --radius: 0; --taste-radius: 0;
+  --wf-rand: #000; --spektrum-linie: #ffb000; --spektrum-fuell: rgba(255,176,0,.15); --skala-bg: #000; --skala-text: #ffb000;
+  --durchlass: rgba(255,176,0,.15); --durchlass-rand: #ffb000; --abstimm-linie: #fff; --label-text: #ffd060;
+  --tooltip-bg: #000; --tooltip-text: #ffb000; --tooltip-rand: #ffb000;
+}
+body[data-design="amber"] .tooltip { font-family: "VT323", monospace; font-size: 18px; }
+
+/* 8 · Hell / Tageslicht */
+body[data-design="hell"] {
+  --bg: #eef1f5; --bg-muster: none;
+  --platte: #ffffff; --platte-muster: none; --platte-rand: #d8dde5; --platte-schatten: 0 1px 3px rgba(20,40,80,.08), 0 6px 18px rgba(20,40,80,.06);
+  --text: #1d2633; --text-schwach: #66707e;
+  --akzent: #0a66d8; --akzent2: #e67700; --warn: #d42a2a;
+  --anz-bg: #f4f7fb; --anz-text: #0b3d7a; --anz-glow: none; --anz-rand: #d0d8e4;
+  --taste-bg: #ffffff; --taste-text: #1d2633; --taste-rand: #cbd3de; --taste-schatten: 0 1px 2px rgba(0,0,0,.08);
+  --taste-aktiv-bg: #0a66d8; --taste-aktiv-text: #fff;
+  --knopf-bg: radial-gradient(circle at 35% 30%, #ffffff, #dfe5ee 60%, #b9c3d1); --knopf-rand: #aab4c2; --knopf-marke: #0a66d8;
+  --radius: 12px; --taste-radius: 8px;
+  --wf-rand: #fff; --spektrum-linie: #0a66d8; --spektrum-fuell: rgba(10,102,216,.12); --skala-bg: #f4f7fb; --skala-text: #33404f;
+  --durchlass: rgba(10,102,216,.12); --durchlass-rand: #0a66d8; --abstimm-linie: #d42a2a; --label-bg: rgba(255,255,255,.85); --label-text: #8a4b00;
+}
+body[data-design="hell"] .anzeige, body[data-design="hell"] #smeter-block { box-shadow: inset 0 1px 3px rgba(0,0,0,.08); }
+body[data-design="hell"] .wf-hinweis { background: rgba(255,255,255,.8); color: #333; }
+
+/* 9 · Hoher Kontrast / barrierearm */
+body[data-design="kontrast"] {
+  --bg: #000; --bg-muster: none;
+  --platte: #000; --platte-muster: none; --platte-rand: #ffff00; --platte-schatten: none;
+  --text: #ffffff; --text-schwach: #ffff00;
+  --akzent: #ffff00; --akzent2: #00ffff; --warn: #ff6060;
+  --anz-bg: #000; --anz-text: #ffff00; --anz-glow: none; --anz-rand: #ffff00;
+  --taste-bg: #000; --taste-text: #fff; --taste-rand: #fff; --taste-schatten: none;
+  --taste-aktiv-bg: #ffff00; --taste-aktiv-text: #000;
+  --knopf-bg: #000; --knopf-rand: #ffff00; --knopf-marke: #ffff00;
+  --schrift: "Atkinson Hyperlegible", Verdana, sans-serif; --schrift-anz: "Atkinson Hyperlegible", Verdana, sans-serif; --schrift-titel: "Atkinson Hyperlegible", Verdana, sans-serif;
+  --groesse: 17px; --frequenz-groesse: 72px; --radius: 0; --taste-radius: 0;
+  --spektrum-linie: #ffff00; --spektrum-fuell: rgba(255,255,0,.2); --skala-bg: #000; --skala-text: #fff;
+  --durchlass: rgba(0,255,255,.18); --durchlass-rand: #00ffff; --abstimm-linie: #ff3030; --label-text: #00ffff;
+  --tooltip-bg: #000; --tooltip-text: #fff; --tooltip-rand: #ffff00;
+}
+body[data-design="kontrast"] .platte, body[data-design="kontrast"] .taste, body[data-design="kontrast"] .anzeige, body[data-design="kontrast"] #smeter-block { border-width: 3px; }
+body[data-design="kontrast"] .frequenz { font-weight: 700; }
+body[data-design="kontrast"] .taste:focus-visible, body[data-design="kontrast"] input:focus-visible, body[data-design="kontrast"] select:focus-visible { outline: 4px solid #00ffff; outline-offset: 2px; }
+body[data-design="kontrast"] .tooltip { font-size: 17px; border-width: 3px; max-width: 460px; }
+
+/* 10 · Minimalistisch */
+body[data-design="minimal"] {
+  --bg: #17181b; --bg-muster: none;
+  --platte: #17181b; --platte-muster: none; --platte-rand: #2a2c31; --platte-schatten: none;
+  --text: #e6e6e6; --text-schwach: #7d8088;
+  --akzent: #e6e6e6; --akzent2: #f0a040;
+  --anz-bg: transparent; --anz-text: #f2f2f2; --anz-glow: none; --anz-rand: transparent;
+  --taste-bg: transparent; --taste-text: #cfd1d6; --taste-rand: #34363c; --taste-schatten: none;
+  --taste-aktiv-bg: #e6e6e6; --taste-aktiv-text: #111;
+  --knopf-bg: #222428; --knopf-rand: #3a3c42; --knopf-marke: #e6e6e6;
+  --schrift-anz: "Inter", system-ui, sans-serif;
+  --radius: 0; --taste-radius: 20px; --frequenz-groesse: 68px;
+  --spektrum-linie: #e6e6e6; --spektrum-fuell: rgba(255,255,255,.07); --skala-bg: #17181b; --skala-text: #8a8d94;
+  --durchlass: rgba(255,255,255,.08); --durchlass-rand: rgba(255,255,255,.5); --abstimm-linie: #f0a040; --label-bg: rgba(23,24,27,.8); --label-text: #f0a040;
+}
+body[data-design="minimal"] .platte { border-width: 0 0 1px 0; border-radius: 0; }
+body[data-design="minimal"] .frequenz { font-weight: 300; letter-spacing: -.01em; }
+body[data-design="minimal"] .anzeige, body[data-design="minimal"] #smeter-block { box-shadow: none; }
+body[data-design="minimal"] .knopf-griff { background: none; }
+
+/* Fenster bis ca. 1750 Bildpunkte: Morse und Klartext in der Randleiste untereinander statt nebeneinander */
+@media (max-width: 1750px) {
+  body { --seite-breite: 300px; }
+  body.ohne-klartext { --seite-breite: 270px; }
+  #morse { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr); }
+}
+@media (max-width: 1600px) {
+  #anzeige-block { grid-template-columns: 1fr; }
+  #smeter { max-width: 240px; }
+}
+body { overflow-x: hidden; }
+#hf-gain { flex: 1; min-width: 50px; width: 100%; }
+.frequenz { overflow: hidden; }
+
+/* Leuchtfarben, wo die Akzentfarbe nicht genug absticht */
+body[data-design="kontrast"] { --leucht: #00ffff; }
+body[data-design="minimal"] { --leucht: #f0a040; }
+body[data-design="amber"] { --leucht: #ffd060; }
+body[data-design="hell"], body[data-design="quanten"] { --leucht: #ff7a00; }
+body[data-design="labor"] { --leucht: #d06000; }
+body[data-design="roehre"], body[data-design="truhe"], body[data-design="detektor"] { --leucht: #ffd27a; }
+body[data-design="hifi70"], body[data-design="welt70"] { --leucht: #4fb4ff; }
+body[data-design="pc90"] { --leucht: #000080; }
+body[data-design="pc90"] .taste.leuchtet, body[data-design="pc90"] .taste.modus.aktiv { outline: 1px dotted #000; outline-offset: -5px; box-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #fff; }
+
+/* ---------------- Eigene Auswahllisten (im Stil des Designs) ---------------- */
+.auswahl { position: relative; display: inline-block; }
+.auswahl-nativ { position: absolute; inset: 0; opacity: 0; pointer-events: none; width: 100%; height: 100%; }
+.auswahl-knopf {
+  background: var(--taste-bg); color: var(--taste-text); border: 1px solid var(--taste-rand); border-radius: var(--taste-radius);
+  box-shadow: var(--taste-schatten); padding: 5px 28px 5px 10px; cursor: pointer; font-family: inherit; font-size: inherit; font-weight: 600;
+  text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 290px; position: relative; min-width: 70px;
+}
+.auswahl-knopf::after { content: "▾"; position: absolute; right: 9px; top: 50%; transform: translateY(-50%); color: var(--akzent); }
+.auswahl-knopf:focus-visible { outline: 2px solid var(--leucht); outline-offset: 2px; }
+.auswahl-liste {
+  position: fixed; z-index: 3000; overflow-y: auto; padding: 4px;
+  background-color: var(--bg); background-image: linear-gradient(var(--platte), var(--platte));
+  color: var(--text); border: 1px solid var(--akzent); border-radius: min(var(--radius), 10px);
+  box-shadow: 0 12px 36px rgba(0,0,0,.55), 0 0 14px color-mix(in srgb, var(--leucht) 35%, transparent);
+  font-family: var(--schrift); font-size: var(--groesse);
+  scrollbar-color: var(--akzent) transparent; scrollbar-width: thin;
+}
+.auswahl-liste::-webkit-scrollbar { width: 10px; }
+.auswahl-liste::-webkit-scrollbar-thumb { background: var(--akzent); border-radius: 5px; }
+.auswahl-gruppe { padding: 8px 10px 4px; font-size: .75em; text-transform: uppercase; letter-spacing: .12em; color: var(--text-2); font-family: var(--schrift-titel); border-top: 1px solid var(--platte-rand); }
+.auswahl-gruppe:first-child { border-top: 0; }
+.auswahl-eintrag { padding: 6px 12px; cursor: pointer; border-radius: min(var(--taste-radius), 6px); white-space: nowrap; }
+.auswahl-eintrag:hover { background: var(--taste-aktiv-bg); color: var(--taste-aktiv-text); }
+.auswahl-eintrag.gewaehlt { outline: 1px solid var(--leucht); color: var(--akzent); font-weight: 700; }
+.auswahl-eintrag.gewaehlt:hover { color: var(--taste-aktiv-text); }
+#design-wahl + .auswahl-knopf, .kopf-knoepfe .auswahl-knopf { max-width: 300px; }
+body[data-design="pc90"] .auswahl-liste { background: #fff; color: #000; border: 1px solid #000; border-radius: 0; box-shadow: 2px 2px 0 #000; }
+body[data-design="pc90"] .auswahl-eintrag:hover { background: #000080; color: #fff; }
+body[data-design="pc90"] .auswahl-knopf { background: #fff; color: #000; box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #fff; border-radius: 0; }
+
+
+/* ---------------- Kontrast-Korrekturen (nach automatischer WCAG-Prüfung, 05.12.2026) ---------------- */
+body { --wert-farbe: var(--anz-text); }
+.sp .sp-haupt b { color: var(--taste-text); font-weight: 800; }
+.klartext-text .kt, .klartext-text .kt b { color: var(--anz-text); }
+.klartext-text .kt b { text-shadow: none; }
+.klartext-text .kt-ruf { border-left: 3px solid var(--akzent2); padding-left: 5px; color: var(--anz-text); }
+.klartext-text .kt-ruf b { color: var(--anz-text); }
+.klartext-text .kt-stoer { opacity: .7; }
+.klartext-text .kt-kopf, .morse-text .m-kopf { color: var(--anz-text); opacity: .75; }
+.taste.aufnahme { color: var(--taste-text); }
+.taste.aufnahme .rec-punkt { color: #ff2a2a; text-shadow: 0 0 3px rgba(0,0,0,.6); }
+.taste.aufnahme.laeuft { color: #fff; }
+.uhr b, .gruppe-titel b, .liste .eintrag .f { color: var(--wert-farbe); }

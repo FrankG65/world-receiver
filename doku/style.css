@@ -1,0 +1,65 @@
+:root { --fg:#1d2330; --muted:#5b6475; --accent:#0b5cad; --line:#d9dee7; --bg:#ffffff; --head:#f2f5f9; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#e6e9ef; --muted:#a3abba; --accent:#6fb1ff; --line:#363d4a; --bg:#151922; --head:#1f2531; }
+}
+html { background: var(--bg); }
+body { font-family: "Inter", "Segoe UI", system-ui, sans-serif; color: var(--fg); background: var(--bg);
+  max-width: 1050px; margin: 0 auto; padding: 2rem 1.5rem 4rem; line-height: 1.55; font-size: 15px; }
+header#title-block-header { border-bottom: 3px solid var(--accent); margin-bottom: 1.5rem; }
+h1.title { font-size: 2rem; margin-bottom: .2rem; }
+p.subtitle { color: var(--muted); margin-top: 0; }
+h1 { font-size: 1.6rem; margin-top: 2.5rem; border-bottom: 1px solid var(--line); padding-bottom: .3rem; }
+h2 { font-size: 1.25rem; margin-top: 2rem; color: var(--accent); }
+h3 { font-size: 1.05rem; margin-top: 1.4rem; }
+a { color: var(--accent); }
+nav#TOC { background: var(--head); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1.2rem; margin-bottom: 2rem; }
+nav#TOC ul { padding-left: 1.2rem; margin: .2rem 0; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--line); padding: .35rem .55rem; vertical-align: top; text-align: left; }
+th { background: var(--head); }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--head) 50%, transparent); }
+code { background: var(--head); padding: .1rem .3rem; border-radius: 4px; font-size: .92em; }
+pre { background: var(--head); padding: .8rem 1rem; border-radius: 6px; overflow-x: auto; }
+img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+figure { margin: 1rem 0; }
+figcaption { color: var(--muted); font-size: .9em; margin-top: .3rem; }
+@media print {
+  figure { page-break-inside: avoid; }
+  body { max-width: none; padding: 0; font-size: 10.5pt; color: #000; background: #fff; }
+  :root { --fg:#000; --bg:#fff; --head:#eef1f5; --line:#bbb; }
+  h1 { page-break-before: always; } h1.title { page-break-before: avoid; }
+  tr { break-inside: avoid; page-break-inside: avoid; }   /* Tabellenzeilen nicht teilen (Zeilen höher als eine Seite teilt Chrome trotzdem) */
+  li { break-inside: avoid; page-break-inside: avoid; }
+  ol > li:first-child, ul > li:first-child { break-after: avoid; page-break-after: avoid; }   /* Schritt 1 nicht allein am Seitenende */
+  tbody tr:first-child { break-after: avoid; page-break-after: avoid; }   /* nie nur eine Tabellenzeile allein am Seitenende … */
+  tbody tr:last-child { break-before: avoid; page-break-before: avoid; }   /* … oder allein auf der Folgeseite */
+  p, li, td { orphans: 3; widows: 3; }
+  p:has(+ ul), p:has(+ ol), p:has(+ pre), p:has(+ div > pre) { break-after: avoid; page-break-after: avoid; }   /* Einleitungssatz bleibt bei Liste/Befehl */
+  nav#TOC { page-break-after: always; }
+  a { color: #0b5cad; text-decoration: none; }
+  /* nichts abschneiden: Codeblöcke und lange Befehle/Adressen nur dort umbrechen, wo es nötig ist */
+  pre { white-space: pre-wrap; overflow: visible; overflow-wrap: break-word; }
+  li, p { overflow-wrap: break-word; }
+  td, th { overflow-wrap: break-word; hyphens: auto; }   /* Silbentrennung statt Bruch mitten im Wort */
+  table { font-size: 9pt; }
+  table:has(th:nth-child(6)) { font-size: 8pt; }   /* sehr breite Tabellen etwas kleiner */
+  .quer { page: quer; }   /* sehr breite Tabellen (Auswahlliste mit 7 Spalten) im Querformat */
+  p > code, li > code, td > code { white-space: nowrap; }   /* Optionen wie --kein-browser nicht am Bindestrich trennen */
+  .datum { white-space: nowrap; }
+  p:has(+ table), p:has(+ div > table) { break-after: avoid; page-break-after: avoid; }
+  pre { font-size: 8.5pt; }
+  .neue-seite { break-before: page; page-break-before: always; }   /* Designkapitel: jedes Design mit Bild auf eigener Seite */
+  h1, h2, h3, h4 { page-break-after: avoid; break-after: avoid; }
+  table { page-break-inside: auto; }
+  thead { display: table-header-group; }
+  /* Bilder nie über einen Seitenumbruch teilen; hohe, schmale Bilder auf Seitenhöhe begrenzen */
+  img { max-height: 225mm; width: auto; object-fit: contain; break-inside: avoid; page-break-inside: avoid; }
+  figure, p:has(> img) { break-inside: avoid; page-break-inside: avoid; }
+  figcaption { break-before: avoid; page-break-before: avoid; }
+}
+@page { size: A4; margin: 16mm 14mm; }
+@page quer { size: A4 landscape; margin: 14mm 14mm; }
+
+/* Link zur anderen Sprachfassung oben rechts */
+.sprachlink { text-align: right; margin: 0 0 .5em; font-size: .95em; }
+@media print { .sprachlink { display: none; } }

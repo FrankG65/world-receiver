@@ -1,0 +1,293 @@
+/* =====================================================================
+   Designs 11–20: futuristisch, mit eigener Anordnung der Bedienelemente
+   Rasterfelder: anz smeter knopf tasten modi bw vol sq agc rec rf ham dienste wf jetzt speicher morse
+   ===================================================================== */
+
+/* ---------- 11 · HUD-Cockpit ---------- */
+body[data-design="hud"] {
+  --bg: #01070d; --bg-muster: linear-gradient(rgba(0,255,230,.05) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgba(0,255,230,.05) 1px, transparent 1px) 0 0 / 40px 40px, radial-gradient(ellipse at center, #062431, #01070d 70%);
+  --platte: rgba(0, 30, 40, .55); --platte-muster: none; --platte-rand: rgba(0,255,230,.35); --platte-schatten: 0 0 18px rgba(0,255,230,.08) inset;
+  --text: #bffcf4; --text-schwach: #4fb8ad; --akzent: #00ffe0; --akzent2: #ffb000;
+  --anz-bg: rgba(0,0,0,.45); --anz-text: #00ffe0; --anz-glow: 0 0 10px rgba(0,255,224,.8); --anz-rand: rgba(0,255,230,.5);
+  --taste-bg: rgba(0,255,230,.06); --taste-text: #bffcf4; --taste-rand: rgba(0,255,230,.45); --taste-schatten: none;
+  --taste-aktiv-bg: #00ffe0; --taste-aktiv-text: #001a18;
+  --knopf-bg: radial-gradient(circle, rgba(0,255,230,.12) 0 55%, transparent 56%), conic-gradient(from 0deg, rgba(0,255,230,.6) 0 2deg, transparent 2deg 30deg); --knopf-rand: #00ffe0; --knopf-marke: #ffb000;
+  --schrift: "Share Tech Mono", monospace; --schrift-titel: "Orbitron", sans-serif;
+  --radius: 0; --taste-radius: 0; --wf-hoehe: 560px; --spek-hoehe: 190px; --frequenz-groesse: 44px;
+  --spektrum-linie: #00ffe0; --spektrum-fuell: rgba(0,255,224,.12); --skala-bg: #00131a; --skala-text: #7ffcef;
+  --tooltip-bg: #001a20; --tooltip-text: #bffcf4; --tooltip-rand: #00ffe0;
+}
+body[data-design="hud"] #geraet {
+  grid-template-columns: 210px 1fr 1fr 330px var(--seite-breite);
+  grid-template-areas:
+    "rf      wf  wf    anz      morse"
+    "ham     wf  wf    smeter   morse"
+    "dienste wf  wf    knopf    morse"
+    "dienste wf  wf    tasten   morse"
+    "modi    bw  vol   sq       morse"
+    "agc     rec jetzt speicher morse";
+}
+body[data-design="hud"] :is(.platte, #knopf-block, #tastenfeld, #modi, #g-bw, #g-vol, #g-sq, #g-agc, #g-rec, #g-rundfunk, #g-amateur, #g-dienste, #jetzt-block, #speicher-block, #anzeige, #smeter-block) {
+  background-image:
+    linear-gradient(#00ffe0, #00ffe0), linear-gradient(#00ffe0, #00ffe0), linear-gradient(#00ffe0, #00ffe0), linear-gradient(#00ffe0, #00ffe0),
+    linear-gradient(#00ffe0, #00ffe0), linear-gradient(#00ffe0, #00ffe0), linear-gradient(#00ffe0, #00ffe0), linear-gradient(#00ffe0, #00ffe0);
+  background-size: 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px;
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+body[data-design="hud"] .gruppe-titel, body[data-design="hud"] .block-titel { color: #00ffe0; letter-spacing: .25em; }
+body[data-design="hud"] #knopf-block .drehknopf { width: 190px; height: 190px; }
+body[data-design="hud"] #baender .knopfreihe .taste, body[data-design="hud"] #g-rundfunk .taste, body[data-design="hud"] #g-amateur .taste, body[data-design="hud"] #g-dienste .taste { min-width: 56px; }
+
+/* ---------- 12 · Orbit ---------- */
+body[data-design="orbit"] {
+  --bg: #07051a; --bg-muster: radial-gradient(circle at 50% 22%, rgba(120,90,255,.25), transparent 35%), radial-gradient(circle at 20% 80%, rgba(0,180,255,.12), transparent 40%), #07051a;
+  --platte: rgba(30, 24, 70, .7); --platte-muster: none; --platte-rand: rgba(160,140,255,.35); --platte-schatten: 0 10px 30px rgba(0,0,0,.4);
+  --text: #e6e2ff; --text-schwach: #9a92d6; --akzent: #8f7bff; --akzent2: #5ce1ff;
+  --anz-bg: radial-gradient(circle at 50% 30%, #1d1650, #0b0824); --anz-text: #cfc6ff; --anz-glow: 0 0 12px rgba(143,123,255,.9); --anz-rand: rgba(143,123,255,.6);
+  --taste-bg: rgba(143,123,255,.12); --taste-text: #e6e2ff; --taste-rand: rgba(143,123,255,.4); --taste-schatten: none;
+  --taste-aktiv-bg: linear-gradient(135deg, #8f7bff, #5ce1ff); --taste-aktiv-text: #07051a;
+  --knopf-bg: radial-gradient(circle at 40% 35%, #3a2f8a, #120d35 60%, #05041a); --knopf-rand: #8f7bff; --knopf-marke: #5ce1ff;
+  --schrift-titel: "Orbitron", sans-serif; --schrift-anz: "Orbitron", sans-serif;
+  --radius: 28px; --taste-radius: 999px; --frequenz-groesse: 60px; --wf-hoehe: 320px;
+  --spektrum-linie: #b3a6ff; --spektrum-fuell: rgba(143,123,255,.2);
+}
+body[data-design="orbit"] #geraet {
+  grid-template-columns: 200px 250px 320px minmax(0, 1fr) var(--seite-breite);
+  grid-template-areas:
+    "rf      anz    anz   anz      morse"
+    "rf      smeter knopf tasten   morse"
+    "ham     modi   modi  modi     morse"
+    "dienste bw     vol   sq       morse"
+    "agc     wf     wf    wf       morse"
+    "rec     wf     wf    wf       morse"
+    "jetzt   jetzt  speicher speicher morse";
+}
+body[data-design="orbit"] #knopf-block { border-radius: 50%; aspect-ratio: 1; align-self: center; justify-content: center; background: radial-gradient(circle, transparent 58%, rgba(143,123,255,.25) 59%, transparent 61%, transparent 68%, rgba(92,225,255,.2) 69%, transparent 71%), var(--platte); }
+body[data-design="orbit"] #knopf-block .drehknopf { width: 200px; height: 200px; box-shadow: 0 0 40px rgba(143,123,255,.5); }
+body[data-design="orbit"] #smeter-block { border-radius: 50%; aspect-ratio: 1; width: 240px; justify-self: center; align-self: center; }
+body[data-design="orbit"] #anzeige { border-radius: 60px; text-align: center; }
+body[data-design="orbit"] #anzeige .anz-zeile1 { justify-content: center; }
+body[data-design="orbit"] #modi .knopfreihe { justify-content: center; }
+body[data-design="orbit"] #modi .taste { width: 70px; height: 70px; border-radius: 50%; }
+
+/* ---------- 13 · Raumschiff-Brücke ---------- */
+body[data-design="bruecke"] {
+  --bg: #050507; --bg-muster: linear-gradient(180deg, #0c0b12, #050507);
+  --platte: #14121d; --platte-muster: linear-gradient(180deg, rgba(255,159,28,.06), transparent 40%); --platte-rand: #ff9f1c; --platte-schatten: none;
+  --text: #f4e9ff; --text-schwach: #b39ddb; --akzent: #ff9f1c; --akzent2: #9b5de5;
+  --anz-bg: #0b0911; --anz-text: #ffb347; --anz-glow: 0 0 8px rgba(255,159,28,.7); --anz-rand: #9b5de5;
+  --taste-bg: #9b5de5; --taste-text: #0b0911; --taste-rand: transparent; --taste-schatten: none;
+  --taste-aktiv-bg: #ff9f1c; --taste-aktiv-text: #0b0911;
+  --knopf-bg: radial-gradient(circle at 40% 35%, #3b2a55, #14121d 65%); --knopf-rand: #ff9f1c; --knopf-marke: #ff9f1c;
+  --schrift-titel: "Orbitron", sans-serif; --radius: 0; --taste-radius: 0; --wf-hoehe: 380px;
+  --spektrum-linie: #ffb347; --spektrum-fuell: rgba(155,93,229,.25);
+}
+body[data-design="bruecke"] #geraet {
+  grid-template-columns: 290px 1fr 1fr var(--seite-breite);
+  grid-template-areas:
+    "anz     anz     smeter   morse"
+    "modi    wf      wf       morse"
+    "bw      wf      wf       morse"
+    "vol     wf      wf       morse"
+    "sq      wf      wf       morse"
+    "agc     knopf   tasten   morse"
+    "rec     rf      ham      morse"
+    "dienste jetzt   speicher morse";
+}
+body[data-design="bruecke"] :is(.platte, #knopf-block, #tastenfeld, #modi, #g-bw, #g-vol, #g-sq, #g-agc, #g-rec, #g-rundfunk, #g-amateur, #g-dienste, #jetzt-block, #speicher-block, #anzeige, #smeter-block) {
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+  border-width: 0 0 0 6px; border-left-color: #ff9f1c;
+}
+body[data-design="bruecke"] .gruppe-titel, body[data-design="bruecke"] .block-titel { color: #ff9f1c; font-family: "Orbitron", sans-serif; }
+body[data-design="bruecke"] .taste { font-family: "Orbitron", sans-serif; font-size: .85em; text-transform: uppercase; }
+body[data-design="bruecke"] .taste:nth-child(3n) { --taste-bg: #ff9f1c; }
+body[data-design="bruecke"] .taste:nth-child(3n+1) { --taste-bg: #cc6c9c; }
+body[data-design="bruecke"] #anzeige { --frequenz-groesse: 72px; }
+
+/* ---------- 14 · Neon-Cyberpunk ---------- */
+body[data-design="cyber"] {
+  --bg: #0b0014; --bg-muster: linear-gradient(rgba(255,43,214,.07) 1px, transparent 1px) 0 0 / 100% 6px, radial-gradient(ellipse at 80% 0, rgba(255,43,214,.35), transparent 50%), radial-gradient(ellipse at 0 100%, rgba(0,240,255,.25), transparent 50%), #0b0014;
+  --platte: rgba(25, 0, 40, .8); --platte-muster: none; --platte-rand: #ff2bd6; --platte-schatten: 0 0 14px rgba(255,43,214,.45), inset 0 0 12px rgba(255,43,214,.15);
+  --text: #fdf2ff; --text-schwach: #ff8de9; --akzent: #f9f871; --akzent2: #00f0ff;
+  --anz-bg: #12001d; --anz-text: #f9f871; --anz-glow: 0 0 10px rgba(249,248,113,.9), 0 0 22px rgba(255,43,214,.6); --anz-rand: #00f0ff;
+  --taste-bg: #1a0029; --taste-text: #f9f871; --taste-rand: #00f0ff; --taste-schatten: 0 0 8px rgba(0,240,255,.4);
+  --taste-aktiv-bg: #ff2bd6; --taste-aktiv-text: #fff;
+  --knopf-bg: radial-gradient(circle, #1a0029 55%, #ff2bd6 56%, #1a0029 60%); --knopf-rand: #00f0ff; --knopf-marke: #f9f871;
+  --schrift-titel: "Black Ops One", sans-serif; --schrift-anz: "VT323", monospace; --frequenz-groesse: 78px;
+  --radius: 0; --taste-radius: 0; --wf-hoehe: 470px; --spek-hoehe: 190px;
+  --spektrum-linie: #00f0ff; --spektrum-fuell: rgba(255,43,214,.25);
+}
+body[data-design="cyber"] #geraet {
+  grid-template-columns: var(--seite-breite) 1fr 1fr 360px;
+  grid-template-areas:
+    "morse wf      wf       anz"
+    "morse wf      wf       smeter"
+    "morse wf      wf       knopf"
+    "morse wf      wf       tasten"
+    "morse rf      rf       modi"
+    "morse ham     ham      bw"
+    "morse dienste dienste  vol"
+    "morse jetzt   speicher sq"
+    "morse jetzt   speicher agc"
+    "morse jetzt   speicher rec";
+}
+body[data-design="cyber"] :is(#anzeige, #smeter-block, #knopf-block, #tastenfeld, #modi, #g-bw, #g-vol, #g-sq, #g-agc, #g-rec) { transform: skewX(-6deg); }
+body[data-design="cyber"] .gruppe-titel, body[data-design="cyber"] .block-titel { color: #00f0ff; font-family: "Black Ops One", sans-serif; letter-spacing: .2em; }
+body[data-design="cyber"] .taste { text-transform: uppercase; }
+
+/* ---------- 15 · Touch-Konsole ---------- */
+body[data-design="touch"] {
+  --bg: #11161d; --platte: #1b232e; --platte-muster: none; --platte-rand: #2a3646; --platte-schatten: 0 8px 20px rgba(0,0,0,.35);
+  --text: #e9f1fb; --text-schwach: #8da3bd; --akzent: #3fa9ff; --akzent2: #ffb340;
+  --anz-bg: #0d1218; --anz-text: #e9f1fb; --anz-glow: none; --anz-rand: #2a3646;
+  --taste-bg: #253142; --taste-text: #e9f1fb; --taste-rand: transparent; --taste-schatten: 0 3px 0 #0d1218;
+  --taste-aktiv-bg: #3fa9ff; --taste-aktiv-text: #fff;
+  --knopf-bg: radial-gradient(circle at 40% 35%, #34465e, #1b232e 65%); --knopf-rand: #3fa9ff; --knopf-marke: #3fa9ff;
+  --schrift-anz: "Inter", sans-serif; --radius: 22px; --taste-radius: 16px; --groesse: 16px; --frequenz-groesse: 70px; --wf-hoehe: 300px;
+}
+body[data-design="touch"] #geraet {
+  grid-template-columns: repeat(4, 1fr) var(--seite-breite);
+  grid-template-areas:
+    "wf      wf      wf       wf       morse"
+    "anz     anz     smeter   knopf    morse"
+    "modi    modi    tasten   knopf    morse"
+    "bw      vol     sq       agc      morse"
+    "rec     jetzt   jetzt    speicher morse"
+    "rf      rf      ham      ham      morse"
+    "dienste dienste dienste  dienste  morse";
+}
+body[data-design="touch"] .taste { padding: 14px 18px; font-size: 1.05em; min-height: 50px; }
+body[data-design="touch"] #modi .taste { flex: 1; min-width: 80px; }
+body[data-design="touch"] input[type=range] { height: 34px; }
+body[data-design="touch"] .schalter input { width: 26px; height: 26px; }
+body[data-design="touch"] #tastenfeld .taste { min-height: 46px; }
+
+/* ---------- 16 · Weißes Labor der Zukunft ---------- */
+body[data-design="quanten"] {
+  --bg: #f4f8fc; --bg-muster: radial-gradient(circle at 15% 0, rgba(0,180,255,.15), transparent 40%), radial-gradient(circle at 90% 100%, rgba(160,120,255,.12), transparent 40%), #f4f8fc;
+  --platte: rgba(255,255,255,.85); --platte-muster: none; --platte-rand: rgba(0,140,255,.15); --platte-schatten: 0 10px 40px rgba(0,120,255,.12), 0 0 0 1px rgba(255,255,255,.9) inset;
+  --text: #1b2a3a; --text-schwach: #7a8ca0; --akzent: #00a2ff; --akzent2: #8b5cf6;
+  --anz-bg: linear-gradient(180deg, #ffffff, #eef6ff); --anz-text: #0b3a66; --anz-glow: 0 0 14px rgba(0,162,255,.35); --anz-rand: rgba(0,162,255,.25);
+  --taste-bg: #ffffff; --taste-text: #1b2a3a; --taste-rand: rgba(0,162,255,.2); --taste-schatten: 0 4px 14px rgba(0,120,255,.1);
+  --taste-aktiv-bg: linear-gradient(135deg, #00a2ff, #8b5cf6); --taste-aktiv-text: #fff;
+  --knopf-bg: radial-gradient(circle at 40% 35%, #ffffff, #e3efff 60%, #c7dcff); --knopf-rand: rgba(0,162,255,.4); --knopf-marke: #00a2ff;
+  --schrift-anz: "Orbitron", sans-serif; --radius: 26px; --taste-radius: 999px; --frequenz-groesse: 56px; --wf-hoehe: 330px;
+  --wf-rand: #fff; --spektrum-linie: #00a2ff; --spektrum-fuell: rgba(0,162,255,.1); --skala-bg: #f4f8fc; --skala-text: #4a5d72;
+  --durchlass: rgba(139,92,246,.12); --durchlass-rand: #8b5cf6; --label-bg: rgba(255,255,255,.9); --label-text: #5b21b6;
+}
+body[data-design="quanten"] #geraet {
+  grid-template-columns: 1fr 1fr 1fr 1fr var(--seite-breite);
+  grid-template-areas:
+    "wf      wf    wf     wf       morse"
+    "anz     anz   knopf  smeter   morse"
+    "tasten  bw    vol    sq       morse"
+    "tasten  modi  agc    rec      morse"
+    "rf      rf    ham    ham      morse"
+    "dienste jetzt jetzt  speicher morse";
+}
+body[data-design="quanten"] .frequenz { font-weight: 500; }
+body[data-design="quanten"] .wf-hinweis { background: rgba(255,255,255,.85); color: #1b2a3a; }
+
+/* ---------- 17 · Mars-Station ---------- */
+body[data-design="mars"] {
+  --bg: #2a120a; --bg-muster: radial-gradient(circle at 10px 10px, rgba(255,160,90,.08) 2px, transparent 3px) 0 0 / 20px 34px, radial-gradient(circle at 20px 27px, rgba(255,160,90,.08) 2px, transparent 3px) 0 0 / 20px 34px, linear-gradient(180deg, #3a1a0e, #1d0c06);
+  --platte: #4a2414; --platte-muster: linear-gradient(180deg, rgba(255,200,140,.06), transparent); --platte-rand: #a4542b; --platte-schatten: inset 0 0 0 1px rgba(0,0,0,.4), 0 6px 14px rgba(0,0,0,.4);
+  --text: #f6dcc0; --text-schwach: #d69a6b; --akzent: #ff7a2f; --akzent2: #ffd166;
+  --anz-bg: #1a0904; --anz-text: #ffb26b; --anz-glow: 0 0 9px rgba(255,122,47,.75); --anz-rand: #a4542b;
+  --taste-bg: linear-gradient(180deg, #d9a066, #a86c3c); --taste-text: #2a120a; --taste-rand: #5a2c15;
+  --taste-aktiv-bg: linear-gradient(180deg, #ff7a2f, #c44a10); --taste-aktiv-text: #fff;
+  --knopf-bg: radial-gradient(circle at 40% 35%, #c48452, #6d3519 60%, #2a120a); --knopf-rand: #2a120a; --knopf-marke: #ffd166;
+  --schrift-titel: "Orbitron", sans-serif; --radius: 10px; --taste-radius: 6px; --wf-hoehe: 420px; --frequenz-groesse: 42px;
+  --spektrum-linie: #ffb26b; --spektrum-fuell: rgba(255,122,47,.2);
+}
+body[data-design="mars"] #geraet {
+  grid-template-columns: 1fr 1fr 1.7fr var(--seite-breite);
+  grid-template-areas:
+    "anz     smeter wf       morse"
+    "knopf   tasten wf       morse"
+    "modi    modi   wf       morse"
+    "bw      vol    jetzt    morse"
+    "sq      agc    jetzt    morse"
+    "rec     rf     speicher morse"
+    "dienste ham    speicher morse";
+}
+body[data-design="mars"] :is(#knopf-block, #tastenfeld, #modi, #g-bw, #g-vol, #g-sq, #g-agc, #g-rec, #g-rundfunk, #g-amateur, #g-dienste, #jetzt-block, #speicher-block) {
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+}
+body[data-design="mars"] .gruppe-titel, body[data-design="mars"] .block-titel { color: #ffd166; }
+
+/* ---------- 18 · Hologramm ---------- */
+body[data-design="holo"] {
+  --bg: #000814; --bg-muster: repeating-linear-gradient(0deg, rgba(80,170,255,.06) 0 1px, transparent 1px 4px), radial-gradient(ellipse at 50% 40%, #002850, #000814 70%);
+  --platte: rgba(40,140,255,.08); --platte-muster: linear-gradient(180deg, rgba(120,200,255,.12), rgba(120,200,255,0)); --platte-rand: rgba(120,200,255,.5); --platte-schatten: 0 0 24px rgba(60,160,255,.25);
+  --text: #cfe9ff; --text-schwach: #6fb0e8; --akzent: #6fd3ff; --akzent2: #b4f0ff;
+  --anz-bg: rgba(0,20,50,.5); --anz-text: #b4f0ff; --anz-glow: 0 0 12px rgba(111,211,255,.9); --anz-rand: rgba(111,211,255,.6);
+  --taste-bg: rgba(111,211,255,.1); --taste-text: #cfe9ff; --taste-rand: rgba(111,211,255,.5); --taste-schatten: 0 0 10px rgba(111,211,255,.25);
+  --taste-aktiv-bg: rgba(111,211,255,.7); --taste-aktiv-text: #000814;
+  --knopf-bg: radial-gradient(circle, rgba(111,211,255,.15) 0 50%, transparent 51%), repeating-conic-gradient(rgba(111,211,255,.5) 0 1deg, transparent 1deg 15deg); --knopf-rand: #6fd3ff; --knopf-marke: #fff;
+  --schrift-titel: "Orbitron", sans-serif; --schrift-anz: "Orbitron", sans-serif; --frequenz-groesse: 38px;
+  --radius: 14px; --taste-radius: 6px; --wf-hoehe: 400px;
+  --spektrum-linie: #b4f0ff; --spektrum-fuell: rgba(111,211,255,.18);
+}
+body[data-design="holo"] #geraet {
+  gap: 22px;
+  grid-template-columns: 1fr 1.5fr 1fr var(--seite-breite);
+  grid-template-areas:
+    "anz     wf    smeter   morse"
+    "knopf   wf    tasten   morse"
+    "modi    wf    bw       morse"
+    "vol     wf    sq       morse"
+    "agc     rf    rec      morse"
+    "ham     rf    dienste  morse"
+    "jetzt   jetzt speicher morse";
+}
+body[data-design="holo"] :is(#anzeige, #knopf-block, #modi, #g-vol, #g-agc, #g-amateur) { transform: perspective(900px) rotateY(9deg); }
+body[data-design="holo"] :is(#smeter-block, #tastenfeld, #g-bw, #g-sq, #g-rec, #g-dienste) { transform: perspective(900px) rotateY(-9deg); }
+body[data-design="holo"] .platte, body[data-design="holo"] :is(#knopf-block, #tastenfeld, #modi, #g-bw, #g-vol, #g-sq, #g-agc, #g-rec, #g-rundfunk, #g-amateur, #g-dienste, #jetzt-block, #speicher-block) { backdrop-filter: blur(6px); }
+
+/* ---------- 19 · Bedienschiene ---------- */
+body[data-design="schiene"] {
+  --bg: #121417; --platte: #1b1e22; --platte-muster: none; --platte-rand: #2b3036; --platte-schatten: none;
+  --text: #e4e7eb; --text-schwach: #8b939c; --akzent: #b5ff3b; --akzent2: #3bd5ff;
+  --anz-bg: #0b0d0f; --anz-text: #b5ff3b; --anz-glow: 0 0 8px rgba(181,255,59,.5); --anz-rand: #2b3036;
+  --taste-bg: #24282d; --taste-text: #e4e7eb; --taste-rand: #31363c; --taste-schatten: none;
+  --taste-aktiv-bg: #b5ff3b; --taste-aktiv-text: #0b0d0f;
+  --knopf-bg: radial-gradient(circle at 40% 35%, #3a4047, #16191c 65%); --knopf-rand: #0b0d0f; --knopf-marke: #b5ff3b;
+  --radius: 6px; --taste-radius: 4px; --frequenz-groesse: 50px; --wf-hoehe: 640px; --spek-hoehe: 200px;
+  --spektrum-linie: #b5ff3b; --spektrum-fuell: rgba(181,255,59,.12);
+}
+body[data-design="schiene"] #geraet {
+  gap: 6px;
+  grid-template-columns: 370px 1fr var(--seite-breite);
+  grid-template-areas:
+    "anz     wf       morse"
+    "smeter  wf       morse"
+    "knopf   wf       morse"
+    "tasten  wf       morse"
+    "modi    wf       morse"
+    "bw      wf       morse"
+    "vol     wf       morse"
+    "sq      wf       morse"
+    "agc     wf       morse"
+    "rec     wf       morse"
+    "rf      jetzt    morse"
+    "ham     jetzt    morse"
+    "dienste speicher morse";
+}
+body[data-design="schiene"] #knopf-block { flex-direction: row; justify-content: space-around; }
+body[data-design="schiene"] .drehknopf { width: 120px; height: 120px; }
+body[data-design="schiene"] #tastenfeld { grid-template-columns: repeat(7, 1fr); }
+body[data-design="schiene"] #tastenfeld .eingabe { grid-column: 1 / -1; }
+body[data-design="schiene"] #tastenfeld .t-einheit[data-einheit="khz"] { grid-column: auto; }
+body[data-design="schiene"] #smeter-block { flex-direction: row; gap: 10px; }
+body[data-design="schiene"] #smeter { max-width: 200px; }
+
+/* ---------- Schmale Fenster: alle freien Anordnungen untereinander ---------- */
+@media (max-width: 1250px) {
+  body.frei #geraet {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "anz" "smeter" "knopf" "tasten" "modi" "bw" "vol" "sq" "agc" "rec" "rf" "ham" "dienste" "wf" "morse" "jetzt" "speicher" !important;
+  }
+  body.frei :is(#anzeige, #knopf-block, #modi, #g-vol, #g-agc, #g-amateur, #smeter-block, #tastenfeld, #g-bw, #g-sq, #g-rec, #g-dienste) { transform: none !important; }
+}
