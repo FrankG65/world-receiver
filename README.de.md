@@ -58,6 +58,11 @@ Die Dokumentation enthält die gesamte Projektgeschichte: Vorgaben, Recherchen, 
 `cd ~/Weltempfaenger && tools/tests/testserver.sh && tools/venv/bin/python tools/tests/test_profi.py; tools/tests/testserver.sh stop`.
 Der Testserver läuft auf Port 8099 mit eigener Einstellungsdatei. Tests mit echten Aufnahmen erwarten diese in `tools/tests/aufnahmen/` (nicht im Repository; `tools/tests/aufnahmen_holen.sh` nimmt sie von einem KiwiSDR auf).
 
+## Mitwirkende
+
+- [FrankG65](https://github.com/FrankG65) – Idee, Vorgaben, Tests
+- Claude (Anthropic) – Recherche, Programmierung, Dokumentation
+
 ## Lizenz
 
 **GNU General Public License v3.0** – siehe [LICENSE](LICENSE). Fremdbestandteile, Daten und ihre Lizenzen: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

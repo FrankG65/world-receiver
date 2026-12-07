@@ -120,7 +120,7 @@ figcaption { break-before: avoid; page-break-before: avoid; }
 <p class="sprachlink"><a href="en/index.html" hreflang="en">English version</a></p>
 <header id="title-block-header">
 <h1 class="title">Weltempfänger – Projektdokumentation</h1>
-<p class="subtitle">Stand: 07.12.2026 05:37 · Programmversion 1.6.0</p>
+<p class="subtitle">Stand: 07.12.2026 05:52 · Programmversion 1.6.0</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -410,7 +410,7 @@ xdg-open doku/Weltempfaenger_Projektdokumentation.pdf</code></pre>
 <li>Im Dialog <strong>Publish repository</strong> klicken. Fertig – die Startseite auf GitHub zeigt README.md (englisch) mit Link zur deutschen Fassung.</li>
 <li>Spätere Aktualisierungen: Befehl oben erneut ausführen (er erzeugt einen neuen Git-Stand), in GitHub Desktop <strong>Push origin</strong> klicken.</li>
 </ol>
-<p><strong>Hinweis zum Autor der Git-Stände:</strong> Das Veröffentlichungsskript nimmt als Autor das GitHub-Konto des Besitzers mit dessen privater noreply-Adresse (aus der lokalen Datei <code>tools/git_autor.txt</code>, die nicht veröffentlicht wird), damit die Stände im GitHub-Profil erscheinen, ohne die echte E-Mail-Adresse zu zeigen; ohne diese Datei den neutralen Autor „Weltempfaenger-Projekt“. Wer künftig selbst in GitHub Desktop Änderungen festschreibt, bekommt den eigenen GitHub-Namen; GitHub Desktop bietet dafür eine private noreply-Adresse an (Einstellungen → Git), damit die echte E-Mail nicht öffentlich wird.</p>
+<p><strong>Hinweis zum Autor der Git-Stände:</strong> Das Veröffentlichungsskript nimmt als Autor das GitHub-Konto des Besitzers mit dessen privater noreply-Adresse (aus der lokalen Datei <code>tools/git_autor.txt</code>, die nicht veröffentlicht wird), damit die Stände im GitHub-Profil erscheinen, ohne die echte E-Mail-Adresse zu zeigen; ohne diese Datei den neutralen Autor „Weltempfaenger-Projekt“. Jeder Stand nennt außerdem Claude als Mitautor („Co-Authored-By: Claude“), damit GitHub die Mitarbeit der KI beim Stand und in der Liste „Contributors“ zeigt. Wer künftig selbst in GitHub Desktop Änderungen festschreibt, bekommt den eigenen GitHub-Namen; GitHub Desktop bietet dafür eine private noreply-Adresse an (Einstellungen → Git), damit die echte E-Mail nicht öffentlich wird.</p>
 <p><strong>Inhalt des Repositorys:</strong> README.md (englisch), README.de.md, LICENSE (GPL‑3.0), THIRD_PARTY_NOTICES.md (Fremdbestandteile und ihre Lizenzen), setup.sh (Einrichtung unter Ubuntu/Debian: Python-Umgebung, auf Wunsch FT8/WSPR-Dekoder, pandoc, Testwerkzeuge), requirements.txt, .gitignore, Programm, Startskripte, Werkzeuge und Tests (ohne Aufnahmen), Doku deutsch (<code>doku/quellen</code>, Website, PDF) und englisch (<code>doku/en/quellen</code>, <code>doku/website/en</code>, <code>doku/en/World_Receiver_Documentation.pdf</code>), Bilder.</p>
 <h2 id="arbeitsprotokoll-dauer-und-tokens-je-schritt">Arbeitsprotokoll: Dauer und Tokens je Schritt</h2>
 <p>Zeiten in UTC (deutsche Zeit = UTC + 1 Stunde). Tokens der Recherche- und Berichtsschritte sind gemessen. Die Tokens der Projektsteuerung (Gespräch, Planung, Erstellen von PDF und Website) kann Claude nicht direkt auslesen. Sie sind geschätzt und als „ca.“ markiert.</p>
@@ -1057,6 +1057,11 @@ xdg-open doku/Weltempfaenger_Projektdokumentation.pdf</code></pre>
 <td>34</td>
 <td>07.12.2026</td>
 <td>Arbeitsprotokoll vervollständigt (bis 07.12.2026) und umbenannt in „Arbeitsprotokoll: Dauer und Tokens je Schritt“, neue Zusammenfassung nach Phasen</td>
+</tr>
+<tr>
+<td>35</td>
+<td>07.12.2026</td>
+<td>Veröffentlichung: Git-Autor ist das GitHub-Konto des Besitzers (private noreply-Adresse), Claude als Mitautor in jedem Stand, Abschnitt „Mitwirkende“ in der README</td>
 </tr>
 </tbody>
 </table>

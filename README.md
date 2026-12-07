@@ -58,6 +58,11 @@ The documentation contains the complete project history: requirements, research,
 `cd ~/Weltempfaenger && tools/tests/testserver.sh && tools/venv/bin/python tools/tests/test_profi.py; tools/tests/testserver.sh stop`.
 The test server runs on port 8099 with its own settings file. Tests that need off-air recordings expect them in `tools/tests/aufnahmen/` (not part of the repository; `tools/tests/aufnahmen_holen.sh` records them from a KiwiSDR). The source code, comments and test names are in German.
 
+## Contributors
+
+- [FrankG65](https://github.com/FrankG65) – idea, requirements, testing
+- Claude (Anthropic) – research, programming, documentation
+
 ## License
 
 **GNU General Public License v3.0** – see [LICENSE](LICENSE). Third-party components, data and their licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

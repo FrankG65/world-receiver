@@ -120,7 +120,7 @@ figcaption { break-before: avoid; page-break-before: avoid; }
 <p class="sprachlink"><a href="../index.html" hreflang="de">Deutsche Fassung</a></p>
 <header id="title-block-header">
 <h1 class="title">Weltempfänger (World Receiver) – Project documentation</h1>
-<p class="subtitle">As of: 2026‑12‑07 05:38 · program version 1.6.0</p>
+<p class="subtitle">As of: 2026‑12‑07 05:52 · program version 1.6.0</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -410,7 +410,7 @@ xdg-open doku/en/World_Receiver_Documentation.pdf</code></pre>
 <li>Click <strong>Publish repository</strong> in the dialog. Done – the start page on GitHub shows README.md (English) with a link to the German version.</li>
 <li>Later updates: run the command above again (it creates a new Git commit), then click <strong>Push origin</strong> in GitHub Desktop.</li>
 </ol>
-<p><strong>Note on the author of the Git commits:</strong> the publication script uses the owner’s GitHub account with its private noreply address as author (from the local file <code>tools/git_autor.txt</code>, which is not published), so the commits appear in the GitHub profile without showing the real e-mail address; without this file it uses the neutral author “Weltempfaenger-Projekt”. Anyone who commits changes in GitHub Desktop in the future gets their own GitHub name; for this, GitHub Desktop offers a private noreply address (Settings → Git) so that the real e-mail address does not become public.</p>
+<p><strong>Note on the author of the Git commits:</strong> the publication script uses the owner’s GitHub account with its private noreply address as author (from the local file <code>tools/git_autor.txt</code>, which is not published), so the commits appear in the GitHub profile without showing the real e-mail address; without this file it uses the neutral author “Weltempfaenger-Projekt”. Each commit also names Claude as co-author (“Co-Authored-By: Claude”), so that GitHub shows the AI’s contribution on the commit and in the “Contributors” list. Anyone who commits changes in GitHub Desktop in the future gets their own GitHub name; for this, GitHub Desktop offers a private noreply address (Settings → Git) so that the real e-mail address does not become public.</p>
 <p><strong>Contents of the repository:</strong> README.md (English), README.de.md, LICENSE (GPL‑3.0), THIRD_PARTY_NOTICES.md (third-party components and their licenses), setup.sh (setup on Ubuntu/Debian: Python environment, optionally the FT8/WSPR decoders, pandoc, test tools), requirements.txt, .gitignore, program, start scripts, tools and tests (without recordings), documentation in German (<code>doku/quellen</code>, website, PDF) and English (<code>doku/en/quellen</code>, <code>doku/website/en</code>, <code>doku/en/World_Receiver_Documentation.pdf</code>), images.</p>
 <h2 id="work-log-duration-and-tokens-per-step">Work Log: Duration and Tokens per Step</h2>
 <p>Times in UTC (German time = UTC + 1 hour). Tokens of the research and report steps are measured. Claude cannot read the tokens of project management (conversation, planning, creating PDF and website) directly. They are estimated and marked “approx.”.</p>
@@ -1057,6 +1057,11 @@ xdg-open doku/en/World_Receiver_Documentation.pdf</code></pre>
 <td>34</td>
 <td><span class="datum">2026‑12‑07</span></td>
 <td>Work log completed (up to 2026‑12‑07) and renamed “Work Log: Duration and Tokens per Step”, new summary by phase</td>
+</tr>
+<tr>
+<td>35</td>
+<td><span class="datum">2026‑12‑07</span></td>
+<td>Publication: Git author is the owner’s GitHub account (private noreply address), Claude as co-author in every commit, “Contributors” section in the README</td>
 </tr>
 </tbody>
 </table>
