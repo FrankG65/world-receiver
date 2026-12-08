@@ -94,6 +94,12 @@ cd ~/Weltempfaenger && tools/windows_vm/vm_starten.sh &
 cd ~/Weltempfaenger && tools/venv/bin/python tools/windows_vm/vm_test.py
 ```
 
+**Click test: can every visible control be clicked?** (all 27 designs × 5 window sizes incl. phone width, about 5 min; images of problem cases in `tools/tests/ergebnis_klickbar`):
+
+```
+cd ~/Weltempfaenger && tools/tests/testserver.sh && tools/venv/bin/python tools/tests/test_klickbar.py; tools/tests/testserver.sh stop
+```
+
 **Language test (27 designs × 3 sizes, English):**
 
 ```
@@ -304,7 +310,8 @@ Times in UTC (German time = UTC + 1 hour). Tokens of the research and report s
 | [2026-12-06]{.datum} | English images, image language check, final PDF check before uploading in two rounds (4 page checkers each, corrections DE/EN, images retaken, line-break rules) | 21:47–23:05 | approx. 1 h 18 min (subtasks in parallel) | approx. 3,250,000 (estimated; of which subtasks approx. 2,800,000) |
 | [2026-12-06]{.datum} | Publication folder: fallback receivers and house details worded neutrally, block list extended, test image retaken | 23:05–23:20 | approx. 15 min | approx. 150,000 (estimated) |
 | [2026-12-07]{.datum} | Work log completed, summary by phase | 03:58–04:15 | approx. 17 min | approx. 80,000 (estimated) |
-| | **Total** | 20:37–04:15 (with breaks, over four days) | approx. 21 h 24 min | **approx. 14,186,000** |
+| [2026-12-08]{.datum} | Version 1.6.1 after the owner’s approval (04:31): state checked (layout bug fixed since 1.5.8, recording test since 1.6.0), click test extended to all controls and 5 window sizes, design 27 fixed at phone width, permanent tests, documentation DE/EN, build | 04:31–05:00 | approx. 29 min | approx. 150,000 (estimated) |
+| | **Total** | 20:37–05:00 (with breaks, over five days) | approx. 21 h 53 min | **approx. 14,336,000** |
 
 The five research tasks of step 1 and the three research tasks 2a–2c each ran in parallel, which is why the sum of the individual durations is greater than the time period.
 
@@ -322,7 +329,8 @@ The five research tasks of step 1 and the three research tasks 2a–2c each ran 
 | GitHub publication with English version (1.6) | 1 | approx. 1 h 31 min | approx. 2,120,000 |
 | Windows version (1.6) | 1 | approx. 40 min | approx. 420,000 |
 | Checks before publication, English images, work log | 4 | approx. 2 h 50 min | approx. 5,580,000 |
-| **Total** | 52 | **approx. 21 h 24 min** | **approx. 14,186,000** |
+| Follow-up after publication (1.6.1) | 1 | approx. 29 min | approx. 150,000 |
+| **Total** | 53 | **approx. 21 h 53 min** | **approx. 14,336,000** |
 
 ## Documentation Change History
 
@@ -363,3 +371,4 @@ The five research tasks of step 1 and the three research tasks 2a–2c each ran 
 | 33 | [2026-12-06]{.datum} | Final overall check: spelling, assignments, line breaks (non-breaking spaces between number and unit, table rows), distances from the place of residence removed, chapter Hardware in EN, bookmarks/tags in the PDF, glossaries DE/EN identical |
 | 34 | [2026-12-07]{.datum} | Work log completed (up to 2026-12-07) and renamed “Work Log: Duration and Tokens per Step”, new summary by phase |
 | 35 | [2026-12-07]{.datum} | Publication: Git author is the owner’s GitHub account (private noreply address), Claude as co-author in every commit, “Contributors” section in the README |
+| 36 | [2026-12-08]{.datum} | Program 1.6.1: click test for all controls at 5 window sizes (Tests chapter, commands), design 27 fixed at phone width, glossary “elementFromPoint”, manual (version, troubleshooting) |

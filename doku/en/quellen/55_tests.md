@@ -567,3 +567,22 @@ Check per design at 1366 × 768, 1920 × 1080 and 2560 × 1,440 pixels, connecte
 **Permanent tests after the change (port 8099):** `test_reihenfolge.py` passed (5 min 38 s). `test_aufnahme.py` passed for the two Morse recordings h_dl1abc.wav and z_echt_7015.wav. A complete run over all recordings in the folder `tools/tests/aufnahmen` now takes over 25 minutes, because since version 1.5 it also contains large recordings of other modes (NAVTEX, weather fax, about 150 MB in total), which the test also sends through the Morse decoder; it was aborted after 25 minutes without an error message. `test_buendig.py` passed (324 cases, 1 min 54 s). This test measures alignment and heights, but not whether the buttons can be clicked – so it does not find the following bug.
 
 **Found along the way (not fixed at the time, not part of the release; fixed since version 1.6.0):** In design 27 “Smartphone app”, at window widths up to about 1,600 pixels, the Morse output field lies over the “Auto”, “Copy” and “Clear” buttons; they are visible but cannot be clicked, and the output field is only about 60 pixels high. At 1366 × 768, this also affects the “Auto” switch in designs 9 and 15. At 1920 × 1080 it does not occur in any design.
+
+## Version 1.6.1: click test for all controls (2026-12-08)
+
+**Reason:** the owner’s approval on 2026-12-08 of the question from 2026-12-05 (“fix the layout bug in design 27 and add a click test”). Re-checking showed: the “buttons covered” bug had already been fixed in version 1.5.8, and since version 1.6.0 `test_aufnahme.py` only sends Morse recordings through the Morse decoder (the recordings of the other signal types are checked by their own tests). So only the extended click test was new.
+
+**`tools/tests/test_klickbar.py` extended:** previously it checked 5 controls of the side panel at 3 window sizes. Now it additionally checks **every visible control** of the interface (buttons, sliders, switches, selection lists, tabs, memories, band and service buttons): each is scrolled to the middle of the window, and `elementFromPoint` must return the element itself at its centre. Five window sizes: phone width 390 × 844, 1366 × 768, 1600 × 900, 1920 × 1080, 2560 × 1440. The side panel is first set to “Morse (CW) with plain text”. This was necessary because the test settings still contained “RTTY” from another test, and then “Auto” and “Hide noise” are hidden on purpose: the old test therefore reported 81 false errors. Problem cases are photographed with a red frame (`tools/tests/ergebnis_klickbar`).
+
+**Bug found (fixed in 1.6.1):** design 27 “Smartphone app” at phone width (390 px): the Morse and plain-text columns stood side by side, each only about 150 px wide; “Clear” lay over “Hide noise”. Below a window width of 560 px the two columns are now stacked (CSS only, `kontrast.css`; all other designs, including design 26 “Rack”, unchanged).
+
+![Design 27 at phone width after the fix: “Copy”, “Clear”, “Plain text” and “Hide noise” can be clicked freely](bilder/en/test_klickbar_handy390.png){width=40%}
+
+**Results (port 8099, version 1.6.1):**
+
+| Test | Scope | Result | Duration |
+|---|---|---|---|
+| `test_klickbar.py` | 27 designs × 5 sizes = 135 cases, 15,660 element checks | passed | 2 min 1 s |
+| `test_buendig.py` | 324 cases | passed | 1 min 54 s |
+| `test_reihenfolge.py` | all designs, 3 sizes | passed | 5 min 36 s |
+| `test_sprache.py` | 27 designs × 3 sizes, English | passed (in the first run one contrast measurement error for design 9 @ 1366 – 1.0 : 1 at “kHz”, “CW”, “Band”; did not recur in three repetitions, English and German) | 1 min 45 s |

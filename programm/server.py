@@ -23,7 +23,7 @@ from drm import DrmSteuerung
 from digimodi import Digimodi
 from verzeichnis import Verzeichnis, DATA, SCHREIB, cty_laden, spots_holen, haversine
 
-VERSION = "1.6.0"
+VERSION = "1.6.1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(HERE, "web")
 PROJEKT = os.path.dirname(HERE)   # Projektordner (für Hinweise mit cd-Befehl)

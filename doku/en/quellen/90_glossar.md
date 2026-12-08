@@ -294,6 +294,7 @@ This chapter explains the technical terms and abbreviations used in the document
 | **DOM** | Document Object Model: the internal structure of a web page as a tree of elements. The tests check the order of the rows in the DOM and additionally their position on the screen. |
 | **dumpvdl2** | Program that decodes VDL2 messages from aircraft. |
 | **EiBi** | Freely available, regularly updated list of all shortwave broadcast schedules worldwide. |
+| **elementFromPoint (click test)** | Browser function that tells which element lies on top at a given point of the screen – i.e. what a mouse click there would hit. The regular test `test_klickbar.py` asks it for the centre of every control: if another element (e.g. an output field) lies there, the button is visible but cannot be clicked. |
 | **Embedded Python (embeddable package)** · German: Eingebettetes Python | Small Python edition from python.org that runs in a folder without installation. This means the Windows package needs no installed Python. |
 | **F1 key** · German: F1-Taste | Opens the user manual directly in the program. |
 | **Fair use** | Fair use of other people's receivers provided free of charge: only one connection, do not occupy slots permanently, respect time limits. |

@@ -94,6 +94,12 @@ cd ~/Weltempfaenger && tools/windows_vm/vm_starten.sh &
 cd ~/Weltempfaenger && tools/venv/bin/python tools/windows_vm/vm_test.py
 ```
 
+**Klick-Test: Ist jedes sichtbare Bedienelement anklickbar?** (alle 27 Designs × 5 Fenstergrößen inkl. Handy-Breite, ca. 5 min; Bilder von Problemfällen in `tools/tests/ergebnis_klickbar`):
+
+```
+cd ~/Weltempfaenger && tools/tests/testserver.sh && tools/venv/bin/python tools/tests/test_klickbar.py; tools/tests/testserver.sh stop
+```
+
 **Sprachtest (27 Designs × 3 Größen, englisch):**
 
 ```
@@ -304,7 +310,8 @@ Zeiten in UTC (deutsche Zeit = UTC + 1 Stunde). Tokens der Recherche- und Beri
 | 06.12.2026 | Englische Bilder, Bild-Sprachprüfung, letzte PDF-Prüfung vor dem Hochladen in zwei Runden (je 4 Seitenprüfer, Korrekturen DE/EN, Bilder neu, Umbruchregeln) | 21:47–23:05 | ca. 1 h 18 min (Teilaufgaben parallel) | ca. 3.250.000 (geschätzt; davon Teilaufgaben ca. 2.800.000) |
 | 06.12.2026 | Veröffentlichungsordner: Ausweichempfänger und Hausangaben neutral formuliert, Sperrliste erweitert, Testbild neu | 23:05–23:20 | ca. 15 min | ca. 150.000 (geschätzt) |
 | 07.12.2026 | Arbeitsprotokoll vervollständigt, Zusammenfassung nach Phasen | 03:58–04:15 | ca. 17 min | ca. 80.000 (geschätzt) |
-| | **Summe** | 20:37–04:15 (mit Pausen, über vier Tage) | ca. 21 h 24 min | **ca. 14.186.000** |
+| 08.12.2026 | Version 1.6.1 nach Freigabe des Auftraggebers (04:31): Stand geprüft (Layoutfehler seit 1.5.8, Aufnahme-Test seit 1.6.0 bereits behoben), Klick-Test auf alle Bedienelemente und 5 Fenstergrößen erweitert, Design 27 in Handy-Breite korrigiert, Dauertests, Doku DE/EN, Bau | 04:31–05:00 | ca. 29 min | ca. 150.000 (geschätzt) |
+| | **Summe** | 20:37–05:00 (mit Pausen, über fünf Tage) | ca. 21 h 53 min | **ca. 14.336.000** |
 
 Die fünf Recherchen von Schritt 1 und die drei Recherchen 2a–2c liefen jeweils parallel, deshalb ist die Summe der Einzeldauern größer als der Zeitraum.
 
@@ -322,7 +329,8 @@ Die fünf Recherchen von Schritt 1 und die drei Recherchen 2a–2c liefen jeweil
 | Veröffentlichung GitHub mit englischer Fassung (1.6) | 1 | ca. 1 h 31 min | ca. 2.120.000 |
 | Windows-Version (1.6) | 1 | ca. 40 min | ca. 420.000 |
 | Prüfungen vor der Veröffentlichung, englische Bilder, Arbeitsprotokoll | 4 | ca. 2 h 50 min | ca. 5.580.000 |
-| **Summe** | 52 | **ca. 21 h 24 min** | **ca. 14.186.000** |
+| Nachbesserung nach der Veröffentlichung (1.6.1) | 1 | ca. 29 min | ca. 150.000 |
+| **Summe** | 53 | **ca. 21 h 53 min** | **ca. 14.336.000** |
 
 ## Änderungsverlauf der Dokumentation
 
@@ -363,3 +371,4 @@ Die fünf Recherchen von Schritt 1 und die drei Recherchen 2a–2c liefen jeweil
 | 33 | 06.12.2026 | Letzte Gesamtprüfung: Rechtschreibung, Zuordnungen, Umbrüche (geschützte Leerzeichen Zahl–Einheit, Tabellenzeilen), Entfernungen vom Wohnort entfernt, Kapitel Hardware in EN, Lesezeichen/Tags im PDF, Glossare DE/EN gleich |
 | 34 | 07.12.2026 | Arbeitsprotokoll vervollständigt (bis 07.12.2026) und umbenannt in „Arbeitsprotokoll: Dauer und Tokens je Schritt“, neue Zusammenfassung nach Phasen |
 | 35 | 07.12.2026 | Veröffentlichung: Git-Autor ist das GitHub-Konto des Besitzers (private noreply-Adresse), Claude als Mitautor in jedem Stand, Abschnitt „Mitwirkende“ in der README |
+| 36 | 08.12.2026 | Programm 1.6.1: Klick-Test für alle Bedienelemente in 5 Fenstergrößen (Kapitel Tests, Aufrufe), Design 27 in Handy-Breite korrigiert, Glossar „elementFromPoint“, Anleitung (Version, Fehlerhilfe) |

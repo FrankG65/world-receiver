@@ -245,3 +245,8 @@ body[data-design="pc90"][data-sprache="en"] #wf-block::before { content: "Waterf
 body[data-design="pc90"][data-sprache="en"] #jetzt-block::before { content: "What's on now?"; }
 body[data-design="pc90"][data-sprache="en"] #speicher-block::before { content: "Memories"; }
 body[data-design="pc90"][data-sprache="en"] #morse::before { content: "Morse decoder and plain text"; }
+/* Design „Smartphone-App“ (27) in Handy-Breite (bis 560 px): Morse- und Klartext-Spalte untereinander. Nebeneinander waren
+   die Spalten nur ca. 150 px breit, und „Löschen“ lag über „Störungen aus“ (gefunden mit test_klickbar.py, 08.12.2026, Version 1.6.1) */
+@media (max-width: 560px) {
+  body[data-design="handy"] #morse { grid-template-columns: minmax(0, 1fr); }
+}

@@ -119,7 +119,7 @@ figcaption { break-before: avoid; page-break-before: avoid; }
 <body>
 <header id="title-block-header">
 <h1 class="title">Bedienungsanleitung Weltempfänger</h1>
-<p class="subtitle">Stand: 07.12.2026 05:52 · Programmversion 1.6.0</p>
+<p class="subtitle">Stand: 08.12.2026 05:56 · Programmversion 1.6.1</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -154,7 +154,7 @@ figcaption { break-before: avoid; page-break-before: avoid; }
 </ul>
 </nav>
 <h1 id="bedienungsanleitung-weltempfänger-internet-empfang">Bedienungsanleitung: Weltempfänger (Internet-Empfang)</h1>
-<p>Programmversion 1.6.0, Stand 06.12.2026. Neu in Version 1.6: Oberfläche umschaltbar zwischen Deutsch und Englisch (🌐 EN / 🌐 DE), englische Dokumentation, Windows-Paket. Neu in Version 1.5: Verbindung halten mit Warnung, „Weiterhören“, automatischem Neuverbinden und Ausweichen; zehn weitere Funkarten über die Auswahl „Auswertung“ (heute 11 neben Morse); 27 Designs. Neu in 1.4: in Morse- und Klartext-Leiste steht <strong>jedes neue Wort als eigene Zeile ganz oben</strong>, Klartext mit Englisch-Deutsch-Wörterbuch, Funkfeuer- und Bakenkennungen und Morse-Ähnlichkeitssuche, Kontraste und S-Meter verbessert. Diese Anleitung steht auch im Programm selbst: Taste <strong>F1</strong> oder Knopf <strong>❓ Anleitung</strong>.</p>
+<p>Programmversion 1.6.1, Stand 08.12.2026 (1.6.1: Design 27 „Smartphone-App“ in Handy-Breite korrigiert). Stand 1.6.0: 06.12.2026. Neu in Version 1.6: Oberfläche umschaltbar zwischen Deutsch und Englisch (🌐 EN / 🌐 DE), englische Dokumentation, Windows-Paket. Neu in Version 1.5: Verbindung halten mit Warnung, „Weiterhören“, automatischem Neuverbinden und Ausweichen; zehn weitere Funkarten über die Auswahl „Auswertung“ (heute 11 neben Morse); 27 Designs. Neu in 1.4: in Morse- und Klartext-Leiste steht <strong>jedes neue Wort als eigene Zeile ganz oben</strong>, Klartext mit Englisch-Deutsch-Wörterbuch, Funkfeuer- und Bakenkennungen und Morse-Ähnlichkeitssuche, Kontraste und S-Meter verbessert. Diese Anleitung steht auch im Programm selbst: Taste <strong>F1</strong> oder Knopf <strong>❓ Anleitung</strong>.</p>
 <p>Alle Bilder dieser Anleitung zeigen das Lieblingsdesign des Auftraggebers <strong>Nr. 1 „Profi-Kommunikationsempfänger“</strong>. In den anderen Designs sind alle Bedienelemente und Funktionen gleich, nur Aussehen und Anordnung unterscheiden sich.</p>
 <h2 id="was-das-programm-kann">Was das Programm kann</h2>
 <p>Der Weltempfänger macht dich zum Hörer an Funkempfängern in aller Welt. Er steuert öffentlich zugängliche <strong>KiwiSDR-Empfänger</strong> über das Internet, als würdest du selbst an deren Knöpfen drehen. Du brauchst dafür keine Antenne und keine eigene Funkhardware.</p>
@@ -3434,7 +3434,7 @@ figcaption { break-before: avoid; page-break-before: avoid; }
 </tr>
 <tr>
 <td><strong>„Kopieren“, „Löschen“ oder „Auto“ lassen sich nicht anklicken, das Morse-Ausgabefeld ist kaum zu sehen</strong></td>
-<td>Dieser Darstellungsfehler (bis Version 1.5.8 in Design 27 „Smartphone-App“ bei Fenstern bis ca. 1600 Bildpunkte Breite und bei „Auto“ in den Designs 9 und 15 bei 1366 × 768) ist seit Version 1.6.0 behoben und wird mit <code>tools/tests/test_klickbar.py</code> geprüft. Falls er in einer ungewöhnlichen Fenstergröße doch auftritt: Fenster vergrößern oder ein anderes Design wählen.</td>
+<td>Dieser Darstellungsfehler (bis Version 1.5.8 in Design 27 „Smartphone-App“ bei Fenstern bis ca. 1600 Bildpunkte Breite und bei „Auto“ in den Designs 9 und 15 bei 1366 × 768) ist seit Version 1.6.0 behoben; in Handy-Breite (unter 560 Bildpunkten) lag in Design 27 außerdem „Löschen“ über „Störungen aus“, behoben in 1.6.1. Geprüft wird das mit <code>tools/tests/test_klickbar.py</code> für alle Bedienelemente in allen Designs und fünf Fenstergrößen. Falls er in einer ungewöhnlichen Fenstergröße doch auftritt: Fenster vergrößern oder ein anderes Design wählen.</td>
 </tr>
 <tr>
 <td><strong>Funkart zeigt nichts an</strong></td>

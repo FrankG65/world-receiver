@@ -292,6 +292,7 @@ Dieses Kapitel erklärt die Fachbegriffe und Abkürzungen, die in der Dokumentat
 | **dumpvdl2** | Programm, das VDL2-Nachrichten von Flugzeugen dekodiert. |
 | **EiBi** | Frei verfügbare, regelmäßig aktualisierte Liste aller Kurzwellen-Sendepläne weltweit. |
 | **Eingebettetes Python (embeddable package)** | Kleine Python-Ausgabe von python.org, die ohne Installation in einem Ordner läuft. Damit braucht das Windows-Paket kein installiertes Python. |
+| **elementFromPoint (Klick-Test)** | Funktion des Browsers, die sagt, welches Element an einem bestimmten Bildschirmpunkt ganz oben liegt – also das, was ein Mausklick dort treffen würde. Der Dauertest `test_klickbar.py` fragt sie für die Mitte jedes Bedienelements ab: Liegt dort ein anderes Element (z. B. ein Ausgabefeld), ist der Knopf zwar sichtbar, aber nicht anklickbar. |
 | **F1-Taste** | Öffnet im Programm direkt die Bedienungsanleitung. |
 | **Fair Use** | Faire Nutzung fremder, kostenlos bereitgestellter Empfänger: nur eine Verbindung, Plätze nicht dauerhaft belegen, Zeitlimits einhalten. |
 | **FFTW** | „Fastest Fourier Transform in the West“: freie Rechenbibliothek (GPL), die Töne sehr schnell in ihre Frequenzen zerlegt. wsprd braucht sie. |

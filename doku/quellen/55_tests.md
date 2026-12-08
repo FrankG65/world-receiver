@@ -567,3 +567,22 @@ Prüfung je Design bei 1366 × 768, 1920 × 1080 und 2560 × 1440 Bildpunkten, v
 **Dauertests nach der Änderung (Port 8099):** `test_reihenfolge.py` bestanden (5 min 38 s). `test_aufnahme.py` bestanden für die beiden Morse-Aufnahmen h_dl1abc.wav und z_echt_7015.wav. Ein vollständiger Lauf über alle Aufnahmen im Ordner `tools/tests/aufnahmen` dauert inzwischen über 25 Minuten, weil dort seit Version 1.5 auch große Aufnahmen anderer Funkarten liegen (NAVTEX, Wetterfax, zusammen rund 150 MB), die der Test ebenfalls durch den Morse-Dekoder schickt; er wurde dabei nach 25 Minuten ohne Fehlermeldung abgebrochen. `test_buendig.py` bestanden (324 Fälle, 1 min 54 s). Dieser Test misst Bündigkeit und Höhen, aber nicht, ob die Knöpfe anklickbar sind – den folgenden Fehler findet er deshalb nicht.
 
 **Dabei gefunden (damals nicht behoben, nicht Teil der Freigabe; seit Version 1.6.0 behoben):** Im Design 27 „Smartphone-App“ liegt bei Fensterbreiten bis etwa 1600 Bildpunkte das Morse-Ausgabefeld über den Knöpfen „Auto“, „Kopieren“ und „Löschen“; sie sind sichtbar, lassen sich aber nicht anklicken, und das Ausgabefeld ist nur etwa 60 Bildpunkte hoch. Bei 1366 × 768 betrifft das den Schalter „Auto“ auch in den Designs 9 und 15. Bei 1920 × 1080 tritt es in keinem Design auf.
+
+## Version 1.6.1: Klick-Test für alle Bedienelemente (08.12.2026)
+
+**Anlass:** Freigabe des Auftraggebers vom 08.12.2026 für die Frage vom 05.12.2026 („Layoutfehler in Design 27 beheben und Klick-Test ergänzen“). Beim Nachprüfen zeigte sich: Der Fehler „Knöpfe verdeckt“ war bereits in Version 1.5.8 behoben, und `test_aufnahme.py` schickt seit Version 1.6.0 nur noch Morse-Aufnahmen durch den Morse-Dekoder (die Aufnahmen der anderen Funkarten prüfen ihre eigenen Tests). Neu war deshalb nur der erweiterte Klick-Test.
+
+**`tools/tests/test_klickbar.py` erweitert:** Bisher prüfte er 5 Bedienelemente der Randleiste in 3 Fenstergrößen. Jetzt prüft er zusätzlich **jedes sichtbare Bedienelement** der Oberfläche (Knöpfe, Schieberegler, Schalter, Auswahllisten, Reiter, Speicherplätze, Band- und Dienste-Tasten): Jedes wird in die Fenstermitte gerollt, und `elementFromPoint` muss an seiner Mitte das Element selbst liefern. Fünf Fenstergrößen: Handy-Breite 390 × 844, 1366 × 768, 1600 × 900, 1920 × 1080, 2560 × 1440. Die Randleiste wird vorher auf „Morse (CW) mit Klartext“ gestellt. Das war nötig, weil die Testeinstellungen von einem anderen Test noch „RTTY“ enthielten und dann „Auto“ und „Störungen aus“ absichtlich ausgeblendet sind: Der alte Test meldete dadurch 81 Scheinfehler. Problemfälle werden mit rotem Rahmen fotografiert (`tools/tests/ergebnis_klickbar`).
+
+**Gefundener Fehler (behoben in 1.6.1):** Design 27 „Smartphone-App“ in Handy-Breite (390 px): Morse- und Klartext-Spalte standen nebeneinander und waren nur je ca. 150 px breit; „Löschen“ lag über „Störungen aus“. Jetzt stehen die beiden Spalten unter 560 px Fensterbreite untereinander (nur CSS, `kontrast.css`; alle anderen Designs, auch Design 26 „Rack“, unverändert).
+
+![Design 27 in Handy-Breite nach der Korrektur: „Kopieren“, „Löschen“, „Klartext“ und „Störungen aus“ frei anklickbar](bilder/test_klickbar_handy390.png){width=40%}
+
+**Ergebnisse (Port 8099, Version 1.6.1):**
+
+| Test | Umfang | Ergebnis | Dauer |
+|---|---|---|---|
+| `test_klickbar.py` | 27 Designs × 5 Größen = 135 Fälle, 15 660 Elementprüfungen | bestanden | 2 min 1 s |
+| `test_buendig.py` | 324 Fälle | bestanden | 1 min 54 s |
+| `test_reihenfolge.py` | alle Designs, 3 Größen | bestanden | 5 min 36 s |
+| `test_sprache.py` | 27 Designs × 3 Größen, englisch | bestanden (im ersten Lauf ein Kontrast-Messfehler bei Design 9 @ 1366 – 1,0 : 1 an „kHz“, „CW“, „Band“; in drei Wiederholungen, englisch und deutsch, nicht wieder aufgetreten) | 1 min 45 s |

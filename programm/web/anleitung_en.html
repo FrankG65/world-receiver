@@ -119,7 +119,7 @@ figcaption { break-before: avoid; page-break-before: avoid; }
 <body>
 <header id="title-block-header">
 <h1 class="title">Weltempfänger (World Receiver) – User manual</h1>
-<p class="subtitle">As of: 2026‑12‑07 05:52 · program version 1.6.0</p>
+<p class="subtitle">As of: 2026‑12‑08 05:56 · program version 1.6.1</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -154,7 +154,7 @@ figcaption { break-before: avoid; page-break-before: avoid; }
 </ul>
 </nav>
 <h1 id="user-manual">User Manual</h1>
-<p>Program version 1.6.0, as of 2026‑12‑06. New in version 1.6: interface switchable between German and English (🌐 EN / 🌐 DE), English documentation, Windows package. New in version 1.5: keeping the connection with a warning, “Keep listening”, automatic reconnection and fallback; ten further signal types via the <strong>Decoding</strong> selector; 27 designs. New in 1.4: in the Morse and plain-text panels <strong>every new word appears as a separate line at the very top</strong>, plain text with an English–German dictionary (in English mode the plain text explains in English, see “Plain text (English)”), beacon and NDB identifiers and Morse similarity search, improved contrasts and S-meter. This manual is also available inside the program: key <strong>F1</strong> or the <strong>❓ Manual</strong> button.</p>
+<p>Program version 1.6.1, as of 2026‑12‑08 (1.6.1: design 27 “Smartphone app” fixed at phone width). Version 1.6.0: 2026‑12‑06. New in version 1.6: interface switchable between German and English (🌐 EN / 🌐 DE), English documentation, Windows package. New in version 1.5: keeping the connection with a warning, “Keep listening”, automatic reconnection and fallback; ten further signal types via the <strong>Decoding</strong> selector; 27 designs. New in 1.4: in the Morse and plain-text panels <strong>every new word appears as a separate line at the very top</strong>, plain text with an English–German dictionary (in English mode the plain text explains in English, see “Plain text (English)”), beacon and NDB identifiers and Morse similarity search, improved contrasts and S-meter. This manual is also available inside the program: key <strong>F1</strong> or the <strong>❓ Manual</strong> button.</p>
 <p>All images in this manual show the project owner&#39;s favorite design, <strong>“1 · Professional communications receiver”</strong>. In the other designs all controls and functions are the same; only the look and the arrangement differ.</p>
 <h2 id="what-the-program-can-do">What the program can do</h2>
 <p>Weltempfänger (World Receiver) makes you a listener at radio receivers all over the world. It controls publicly accessible <strong>KiwiSDR receivers</strong> over the internet, as if you were turning their knobs yourself. You need no antenna and no radio hardware of your own.</p>
@@ -3434,7 +3434,7 @@ figcaption { break-before: avoid; page-break-before: avoid; }
 </tr>
 <tr>
 <td><strong>“Copy”, “Clear” or “Auto” cannot be clicked, the Morse output field is hardly visible</strong></td>
-<td>This display bug (up to version 1.5.8 in design 27 “Smartphone app” in windows up to about 1,600 pixels wide, and for “Auto” in designs 9 and 15 at 1366 × 768) has been fixed since version 1.6.0 and is checked by <code>tools/tests/test_klickbar.py</code>. If it still appears at an unusual window size: enlarge the window or choose another design.</td>
+<td>This display bug (up to version 1.5.8 in design 27 “Smartphone app” in windows up to about 1,600 pixels wide, and for “Auto” in designs 9 and 15 at 1366 × 768) has been fixed since version 1.6.0; at phone width (below 560 pixels) “Clear” also lay over “Hide noise” in design 27, fixed in 1.6.1. This is checked by <code>tools/tests/test_klickbar.py</code> for every control in all designs and five window sizes. If it still appears at an unusual window size: enlarge the window or choose another design.</td>
 </tr>
 <tr>
 <td><strong>Signal type shows nothing</strong></td>
